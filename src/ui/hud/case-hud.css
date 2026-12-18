@@ -1,0 +1,127 @@
+.case-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font);
+  color: var(--text);
+  z-index: 10;
+}
+.case-hud button,
+.case-hud a,
+.case-panel {
+  pointer-events: auto;
+}
+.case-hud button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.case-toggle {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.case-toggle kbd {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--space-1);
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.case-list {
+  position: absolute;
+  top: calc(var(--space-5) + var(--space-4));
+  left: var(--space-3);
+  width: 320px;
+  max-height: calc(100% - 120px);
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.case-list button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+}
+.case-list button:hover:enabled,
+.case-list button:focus-visible {
+  background: var(--line);
+  outline: none;
+}
+.case-list button:disabled {
+  cursor: default;
+  color: var(--text-dim);
+}
+.case-list span {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.case-list i {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  font-style: normal;
+  color: var(--accent);
+}
+.case-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(460px, 100%);
+  box-sizing: border-box;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  overflow: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  line-height: 1.7;
+}
+.case-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.case-panel h1 {
+  margin: 0 0 var(--space-2);
+  font-size: 28px;
+}
+.case-panel h2 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 15px;
+  color: var(--accent);
+}
+.case-panel p {
+  margin: 0 0 var(--space-3);
+}
+.case-summary,
+.case-meta {
+  color: var(--text-dim);
+}
+.case-links {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.case-links a {
+  color: var(--accent);
+}

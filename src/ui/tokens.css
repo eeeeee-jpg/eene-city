@@ -1,0 +1,31 @@
+:root {
+  /* 색은 여기서만 정의한다. 컴포넌트에 직접 적지 않는다. */
+  --bg: #0d1017;
+  --panel: #161b26;
+  --text: #e6e9ef;
+  --text-dim: #9aa3b2;
+  --accent: #ffb27a;
+  --line: #262d3b;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+
+  --radius: 8px;
+  --font: system-ui, -apple-system, 'Pretendard', sans-serif;
+}
+
+/* 법원(연애재판). 원작의 금테·자주색 법정 UI를 따른다 */
+:root {
+  --court-gold: #d4af37;
+  --court-gold-light: #f0d98a;
+  --court-wine: #6b1f2c;
+  --court-ink: rgba(22, 13, 11, 0.9);
+  --court-innocent: #4a90d9;
+  --court-protest: #c0392b;
+  --court-paper: #f4eee8;
+  --font-pixel: 'Galmuri11', var(--font);
+  --shade: rgba(0, 0, 0, 0.55);
+}

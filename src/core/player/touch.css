@@ -1,0 +1,30 @@
+/* 모바일 조이스틱. 색은 tokens.css의 값에서 투명도만 바꿔 쓴다 */
+.touch-controls {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-stick {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--text) 40%, transparent);
+  background: color-mix(in srgb, var(--bg) 25%, transparent);
+  pointer-events: none;
+}
+
+.touch-stick__knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 70%, transparent);
+}
