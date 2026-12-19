@@ -1,6 +1,7 @@
 import { Stage } from '../../core/Stage'
 import { CourtDoor } from '../../spaces/court/CourtDoor'
 import plaza, { PLAZA_START } from '../../spaces/plaza'
+import { Alien } from '../../spaces/plaza/Alien'
 import { CaseHud } from '../../ui/hud/CaseHud'
 import { startFrom } from '../start'
 
@@ -10,6 +11,7 @@ export default function PlazaSandbox() {
     <div style={{ position: 'fixed', inset: 0 }}>
       <Stage player={startFrom(PLAZA_START)}>
         <plaza.Scene />
+        <Alien />
         <CourtDoor from="plaza" />
       </Stage>
       <CaseHud />

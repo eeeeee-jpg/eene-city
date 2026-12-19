@@ -13,10 +13,4 @@ BUILDINGS = [
     ("bld_cinema", "cinema", "x-", 34, 16, 49, 31, 3, "terra", "small"),
     ("bld_museum", "museum", "y-", -13.5, 36, 13.5, 51, 2, "cream", "large"),
     ("bld_company", "company", "y-", -40, 36, -22, 51, 4, "ochre", "double"),
-    ("bld_filler_n1", "", "y-", 22, 36, 40, 51, 3, "blue", "small"),
-    ("bld_filler_n2", "", "y-", -36, 62, -12, 77, 5, "cream", "double"),
-    ("bld_filler_n3", "", "y-", -4, 64, 17, 79, 4, "pink", "large"),
-    ("bld_filler_n4", "", "y-", 26, 60, 47, 75, 5, "ochre", "small"),
-    ("bld_filler_w", "", "x+", -65, 30, -50, 45, 3, "ochre", "large"),
-    ("bld_filler_e", "", "x-", 58, 26, 73, 41, 4, "mint", "double"),
 ]

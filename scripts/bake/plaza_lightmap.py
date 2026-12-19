@@ -78,6 +78,9 @@ bpy.ops.object.mode_set(mode="EDIT")
 bpy.ops.mesh.select_all(action="SELECT")
 # 여러 오브젝트를 한 번에 펼치면 면적 비례로 한 장에 담긴다
 bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=0.004, area_weight=0.0, scale_to_bounds=False)
+# smart_project는 오브젝트마다 따로 채워 서로 겹친다(법정에서 벽판에 남의 그림자가 찍혔다). 전부 한 번에 다시 채운다
+bpy.ops.uv.select_all(action="SELECT")
+bpy.ops.uv.pack_islands(margin=0.004, rotate=False, shape_method="AABB")
 bpy.ops.object.mode_set(mode="OBJECT")
 
 # ---- 굽기 대상 이미지 ----

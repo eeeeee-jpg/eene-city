@@ -1,15 +1,25 @@
 import { useGLTF, useKTX2 } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
-import { Mesh, MeshStandardMaterial, type Material, type Object3D } from 'three'
+import {
+  DoubleSide,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  type Material,
+  type Object3D,
+} from 'three'
 import { withKTX2 } from '../../core/loaders'
-import { colliders, collidersFrom } from '../../core/player/collision'
+import { colliders, collidersFrom, fence, type Rect } from '../../core/player/collision'
 import { applyInteriorWindowsIn } from '../../core/materials/InteriorWindows'
 import { makeWater } from '../../core/materials/water'
 import { useEnvironmentStore } from '../../stores/environmentStore'
 
 export const PLAZA_MODEL = '/models/plaza/plaza.glb'
 export const PLAZA_LIGHTMAP = '/models/plaza/plaza_lightmap.ktx2'
+/** 건물 여섯 채가 둘러싼 광장과 해안 산책로까지만 걷는다. 그 밖은 옹벽과 언덕이다 (scripts/bake/enclose.py) */
+export const PLAZA_BOUNDS: Rect = { minX: -33.6, maxX: 33.6, minZ: -35.6, maxZ: 40 }
+const NO_BLOCKS: Rect[] = []
 /** scripts/bake/plaza_lightmap.py ENCODE 와 같아야 한다 */
 const LIGHTMAP_ENCODE = 2
 /** 라이트맵이 하늘빛을 이미 담고 있어 환경맵은 반사 위주로만 남긴다 */
@@ -22,10 +32,16 @@ const LIGHTMAPPED_ENV = 0.25
 export function PlazaScene({
   url = PLAZA_MODEL,
   lightmap = PLAZA_LIGHTMAP,
+  bounds = PLAZA_BOUNDS,
+  blocks = NO_BLOCKS,
 }: {
   url?: string
   /** 구운 간접광. null이면 환경맵만 쓴다 */
   lightmap?: string | null
+  /** 걸어 다닐 범위 (three 좌표) */
+  bounds?: Rect
+  /** 범위 안에서 못 들어가는 곳. 언덕은 충돌이 없어 건물 사이 틈을 이걸로 막는다 */
+  blocks?: Rect[]
 }) {
   const gl = useThree((s) => s.gl)
   const { scene } = useGLTF(url, false, true, withKTX2(gl))
@@ -66,15 +82,30 @@ export function PlazaScene({
         obj.material = water.material
         obj.castShadow = false
       }
+      // 터널 속: 환경광과 포그를 받으면 푸르스름한 상자로 보인다. 빛을 안 받는 검정으로 둔다
+      if (obj instanceof Mesh && obj.name === 'tunnel') {
+        obj.material = new MeshBasicMaterial({
+          color: '#030405',
+          fog: false,
+          side: DoubleSide,
+        })
+        obj.castShadow = false
+      }
     })
   }, [scene, water])
 
   useEffect(() => {
-    colliders.splice(0, colliders.length, ...collidersFrom(scene))
+    colliders.splice(
+      0,
+      colliders.length,
+      ...collidersFrom(scene),
+      ...fence(bounds),
+      ...blocks,
+    )
     return () => {
       colliders.length = 0
     }
-  }, [scene])
+  }, [scene, bounds, blocks])
 
   return (
     <>

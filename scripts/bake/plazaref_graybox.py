@@ -261,29 +261,15 @@ def shop_building(name, space, face, x0, y0, x1, y1, floors, wall, trim, round_c
 
 
 # 대로 서쪽 (동쪽을 본다)
-shop_building("bld_gas_kiosk", "", "x+", -34, -38, -24, -30, 1, "cream", "pink")
 shop_building("bld_cafe", "cafe", "x+", -30, -26, -12, -8, 2, "pink", "cream")
 shop_building("bld_senior", "senior-center", "x+", -28, -4, -12, 10, 1, "mint", "cream")
 shop_building("bld_company", "company", "x+", -32, 14, -12, 28, 2, "cream", "red", round_corner="ne")
 # 대로 동쪽 (서쪽을 본다)
 shop_building("bld_cinema", "cinema", "x-", 12, -30, 32, -8, 2, "cream", "pink")
-shop_building("bld_filler_e1", "", "x-", 12, -4, 26, 9, 1, "yellow", "teal")
 shop_building("bld_court", "court", "x-", 12, 13, 32, 28, 2, "white", "teal", round_corner="nw")
 # 동서 도로 북쪽 (남쪽을 본다) — 축 끝 미술관과 양옆 상가
 shop_building("bld_museum", "museum", "y-", -18, 58, 18, 82, 2, "teal", "white")
-shop_building("bld_filler_nw", "", "y-", -52, 54, -26, 70, 2, "pink", "cream", round_corner="se")
-shop_building("bld_filler_ne", "", "y-", 26, 54, 52, 70, 2, "mint", "red", round_corner="sw")
 # 동서 도로 남쪽 바깥 (북쪽을 본다)
-shop_building("bld_filler_sw", "", "y+", -64, 6, -40, 26, 1, "yellow", "red")
-shop_building("bld_filler_se", "", "y+", 40, 6, 64, 26, 2, "pink", "teal")
-
-# 주유소 캐노피 (레퍼런스 5): 핑크 지붕, 흰 기둥 넷, 펌프 둘
-box("gas_canopy", buildings, -40, -40, CURB + 4.2, -18, -28, CURB + 4.8, M["pink"])
-for x in (-38.5, -19.5):
-    for y in (-38.5, -29.5):
-        box(f"gas_col_{x}_{y}", buildings, x - 0.3, y - 0.3, CURB, x + 0.3, y + 0.3, CURB + 4.2, M["white"])
-for x in (-21, -37):
-    box(f"gas_pump_{x}", buildings, x - 0.4, -37, CURB, x + 0.4, -36.3, CURB + 1.8, M["pink"])
 
 # 극장 세로 간판 탑 (레퍼런스 1)
 box("cinema_pylon", signs, 11.2, -12, CURB + 3, 12.4, -9, CURB + 17, M["pink"], {"object": "cinema-sign"})
@@ -295,11 +281,10 @@ for x in (-13, 13):
     cyl(f"googie_ring_{x}", signs, x, 32, CURB + 9, 1.6, 0.5, M["teal"])
     box(f"googie_fin_{x}", signs, x - 0.2, 30.5, CURB + 11, x + 0.2, 33.5, CURB + 16, M["cream"])
     cyl(f"googie_star_{x}", signs, x, 32, CURB + 16.3, 0.6, 1.0, M["gold"], verts=8, r_top=0.0)
-# 대형 전광판: 박물관과 정육점 사이 빈터에 기둥을 세우고 판은 두 지붕 위로 올린다.
-# 정육점 정면 앞에 세웠을 때는 차양과 겹쳐 건물에 붙어 보였다
-box("billboard_pole", signs, 21.4, 56, CURB, 22.6, 57, CURB + 9.3, M["chrome"], {"object": "billboard"})
-box("billboard_frame", signs, 15, 56.2, CURB + 9.3, 29, 57.2, CURB + 17.3, M["chrome"])
-plane("billboard_screen", signs, (22, 56.18, CURB + 13.3), 13.4, 7.4, "y-", M["screen"], {"object": "billboard"})
+# 대형 전광판(resume): 극장과 법원 사이 빈터에 서서 대로를 본다. 포트폴리오가 없는 상점을 뺀 자리다
+box("billboard_pole", signs, 19.5, 1.9, CURB, 20.5, 3.1, CURB + 9.3, M["chrome"], {"object": "billboard"})
+box("billboard_frame", signs, 19.7, -4.5, CURB + 9.3, 20.7, 9.5, CURB + 17.3, M["chrome"])
+plane("billboard_screen", signs, (19.68, 2.5, CURB + 13.3), 13.4, 7.4, "x-", M["screen"], {"object": "billboard"})
 
 # ---- 길거리 오브젝트 ----
 props_c = coll("props")

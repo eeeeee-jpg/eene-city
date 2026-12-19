@@ -16,6 +16,7 @@ export type PortfolioId =
   | 'godok'
   | 'resume'
   | 'detour'
+  | 'senior-club'
 
 export interface PortfolioCase {
   id: PortfolioId

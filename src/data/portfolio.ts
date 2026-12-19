@@ -11,10 +11,10 @@ export const PORTFOLIO_TEXT = {
   close: '닫기',
 }
 
-const pending = (id: PortfolioId, title: string): PortfolioCase => ({
+const pending = (id: PortfolioId, title: string, summary = ''): PortfolioCase => ({
   id,
   title,
-  summary: '',
+  summary,
   body: '',
   role: '',
   period: '',
@@ -46,15 +46,20 @@ HTML 파일 하나로 만들었습니다. 외부 라이브러리와 서버가 �
       { label: '코드 보기', url: 'https://github.com/eeeeee-jpg/love-court' },
     ],
   },
-  // 이름은 식별자 그대로다. 내용을 받으면 채운다
-  pending('starbucks-ux', 'starbucks-ux'),
-  pending('no-such-company', 'no-such-company'),
-  pending('gamss', 'gamss'),
-  pending('offdot', 'offdot'),
-  pending('alien-friend', 'alien-friend'),
-  pending('godok', 'godok'),
-  pending('detour', 'detour'),
-  pending('resume', 'resume'),
+  // 자리: docs/decisions.md "건물과 콘텐츠 배정". 본문을 받으면 채운다
+  pending('alien-friend', 'alien-friend', '외계인이 등장하는 웹게임'), // 영화관
+  pending('godok', '고독'), // 현대미술관
+  pending(
+    'senior-club',
+    '8090 노인정클럽',
+    '늙었다는 취급을 받는 8090년대생을 위한 노인정',
+  ), // 8090 노인정
+  pending('starbucks-ux', 'starbucks-ux'), // 카페
+  pending('no-such-company', 'no-such-company'), // 가상 회사
+  pending('gamss', '감쓰', '앱인토스에 출시한 앱'), // 길거리 쓰레기통
+  pending('offdot', '오프닷', '케이팝 팬을 위한 성지순례 가이드 앱 기획과 디자인'), // 광고판
+  pending('detour', '디투어'), // 기차
+  pending('resume', 'resume'), // 전광판
 ]
 
 export const caseOf = (id: PortfolioId) => PORTFOLIO.find((c) => c.id === id)

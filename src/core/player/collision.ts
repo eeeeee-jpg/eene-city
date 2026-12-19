@@ -41,6 +41,16 @@ export function collidersFrom(root: Object3D): Rect[] {
   return out
 }
 
+/** 걸어 다닐 범위 밖을 막는 벽 넷. 콘텐츠가 없는 변두리로 새지 않게 한다 */
+export function fence(b: Rect, far = 2000): Rect[] {
+  return [
+    { minX: -far, minZ: -far, maxX: b.minX, maxZ: far },
+    { minX: b.maxX, minZ: -far, maxX: far, maxZ: far },
+    { minX: -far, minZ: -far, maxX: far, maxZ: b.minZ },
+    { minX: -far, minZ: b.maxZ, maxX: far, maxZ: far },
+  ]
+}
+
 /** 원(플레이어)을 사각형들 밖으로 민다. 벽을 따라 미끄러지게 축마다 가장 얕은 쪽으로 */
 export function resolve(x: number, z: number, rects: readonly Rect[], r = PLAYER_RADIUS) {
   for (const b of rects) {

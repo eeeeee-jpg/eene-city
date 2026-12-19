@@ -135,6 +135,10 @@ for (const space of spaces) {
         'uastc',
         '--uastc-quality',
         '2',
+        // RDO: zstd가 잘 줄이도록 블록을 고른다. 4096 라이트맵이 8.3MB → 4.9MB. 초기 로딩 예산 때문에 넣었다
+        '--uastc-rdo',
+        '--uastc-rdo-l',
+        '2',
         '--zstd',
         '18',
         '--generate-mipmap',

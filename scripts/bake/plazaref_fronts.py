@@ -28,18 +28,12 @@ interiors = coll("interiors")  # 다시 돌리면 비우고 새로 채운다
 
 # (이름, 정면, x0, y0, x1, y1, 층, 띠 색, 둥근 모서리, 끝기둥, 2층 창, 네온)  자리는 plazaref_graybox.py와 같다
 FRONTS = [
-    ("bld_gas_kiosk", "x+", -34, -38, -24, -30, 1, "pink", None, "tile", None, "pink"),
     ("bld_cafe", "x+", -30, -26, -12, -8, 2, "cream", None, "brick", "fins", "pink"),
     ("bld_senior", "x+", -28, -4, -12, 10, 1, "cream", None, "tile", None, "teal"),
     ("bld_company", "x+", -32, 14, -12, 28, 2, "red", "ne", "stone", "box", "red"),
     ("bld_cinema", "x-", 12, -30, 32, -8, 2, "pink", None, "tile", "louver", "pink"),
-    ("bld_filler_e1", "x-", 12, -4, 26, 9, 1, "teal", None, "brick", None, "teal"),
     ("bld_court", "x-", 12, 13, 32, 28, 2, "teal", "nw", "stone", "fins", "teal"),
     ("bld_museum", "y-", -18, 58, 18, 82, 2, "white", None, "stone", "box", "warm"),
-    ("bld_filler_nw", "y-", -52, 54, -26, 70, 2, "cream", "se", "tile", "louver", "pink"),
-    ("bld_filler_ne", "y-", 26, 54, 52, 70, 2, "red", "sw", "brick", "fins", "red"),
-    ("bld_filler_sw", "y+", -64, 6, -40, 26, 1, "red", None, "stone", None, "red"),
-    ("bld_filler_se", "y+", 40, 6, 64, 26, 2, "teal", None, "tile", "box", "teal"),
 ]
 ROT = {"y-": 0, "x+": 90, "y+": 180, "x-": -90}  # 글자 앞면(-Y)이 정면을 보게 돌리는 각
 PLANE_ROT = {"y-": (math.pi / 2, 0, 0), "y+": (math.pi / 2, 0, math.pi),

@@ -175,12 +175,6 @@ BUILDINGS = [
     ("bld_cinema", "cinema", "x-", 34, 16, 50, 30, 3, "red"),
     ("bld_museum", "museum", "y-", -14, 36, 14, 52, 2, "white"),
     ("bld_company", "company", "y-", -40, 36, -22, 52, 4, "yellow"),
-    ("bld_filler_n1", "", "y-", 22, 36, 40, 52, 3, "blue"),
-    ("bld_filler_n2", "", "y-", -36, 62, -12, 76, 5, "white"),
-    ("bld_filler_n3", "", "y-", -4, 64, 18, 80, 4, "pink"),
-    ("bld_filler_n4", "", "y-", 26, 60, 46, 74, 5, "white"),
-    ("bld_filler_w", "", "x+", -64, 30, -50, 46, 3, "yellow"),
-    ("bld_filler_e", "", "x-", 58, 26, 72, 42, 4, "mint"),
 ]
 buildings = coll("buildings")
 windows = coll("windows")

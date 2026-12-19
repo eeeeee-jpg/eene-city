@@ -114,18 +114,12 @@ fw.data.materials[0] = bpy.data.materials["ref_sea"]
 # (이름, 정면, x0, y0, x1, y1, 간판, 글꼴, 글자 색)  plazaref_graybox.py의 shop_building 호출과 같은 자리
 WHITE, RED, TEAL = (0.95, 0.93, 0.88), (0.75, 0.07, 0.05), (0.03, 0.4, 0.45)
 SHOPS = [
-    ("bld_gas_kiosk", "x+", -34, -38, -24, -30, "HAPPY GAS", "BAUHS93.TTF", RED),
     ("bld_cafe", "x+", -30, -26, -12, -8, "FRESH FEELING COFFEE", "ROCKB.TTF", WHITE),
     ("bld_senior", "x+", -28, -4, -12, 10, "8090 노인정", "malgunbd.ttf", RED),
     ("bld_company", "x+", -32, 14, -12, 28, "KIM & FUTURE GLOBAL", "FRAHV.TTF", RED),
     ("bld_cinema", "x-", 12, -30, 32, -8, "NICE DAY CINEMA", "BROADW.TTF", RED),
-    ("bld_filler_e1", "x-", 12, -4, 26, 9, "HAPPY SHOES", "impact.ttf", TEAL),
     ("bld_court", "x-", 12, 13, 32, 28, "DISTRICT COURT", "timesbd.ttf", TEAL),
     ("bld_museum", "y-", -18, 58, 18, 82, "MUSEUM OF MODERN FEELING", "GOTHIC.TTF", WHITE),
-    ("bld_filler_nw", "y-", -52, 54, -26, 70, "SUNNY HAIR TOWN", "SHOWG.TTF", WHITE),
-    ("bld_filler_ne", "y-", 26, 54, 52, 70, "FRESH MEAT ZONE", "STENCIL.TTF", RED),
-    ("bld_filler_sw", "y+", -64, 6, -40, 26, "CLEAN BODY SAUNA", "BAUHS93.TTF", RED),
-    ("bld_filler_se", "y+", 40, 6, 64, 26, "SMART LIFE OPTICAL", "arialbd.ttf", TEAL),
 ]
 ROT = {"y-": 0, "x+": 90, "y+": 180, "x-": -90}  # 글자 앞면(-Y)이 정면을 보게 돌리는 각
 M_FRAME = simple_mat("ref_frame", (0.75, 0.76, 0.78), rough=0.3, metal=1.0)  # 알루미늄 창틀
@@ -168,8 +162,8 @@ sb = next(n for n in bpy.data.materials["ref_screen"].node_tree.nodes if n.type 
 sb.inputs["Base Color"].default_value = sb.inputs["Emission Color"].default_value = (0.02, 0.05, 0.1, 1)
 AD = simple_mat("mat_ad_text", (1.0, 0.8, 0.55), rough=0.4, emit=3.0)
 put(join_meshes("billboard_text", [
-    (text_mesh("ad1", "ENJOY YOUR", "impact.ttf", 1.7, 0.04, AD), Matrix.Translation((22, 56.15, CURB + 13.9))),
-    (text_mesh("ad2", "HAPPY TIME", "impact.ttf", 2.5, 0.04, AD), Matrix.Translation((22, 56.15, CURB + 11.0))),
+    (text_mesh("ad1", "ENJOY YOUR", "impact.ttf", 1.7, 0.04, AD), Matrix.Translation((19.65, 2.5, CURB + 13.9)) @ Matrix.Rotation(-1.5708, 4, "Z")),
+    (text_mesh("ad2", "HAPPY TIME", "impact.ttf", 2.5, 0.04, AD), Matrix.Translation((19.65, 2.5, CURB + 11.0)) @ Matrix.Rotation(-1.5708, 4, "Z")),
 ]), Matrix(), "billboard_text", props)
 
 # ---- 차선 ----
