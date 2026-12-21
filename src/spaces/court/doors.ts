@@ -3,9 +3,13 @@
  * scripts/bake/plaza_layout.py, plazaref_fronts.py 의 bld_court 정면 가운데에서 2.5m 앞이다.
  * yaw(도)는 문을 등지고 나왔을 때 보는 방향: 90 = 서쪽
  */
-export const COURT_DOORS: Record<string, { x: number; z: number; yaw: number }> = {
-  plaza: { x: 31.5, z: 0.5, yaw: 90 },
-  'plaza-ref': { x: 9.5, z: -20.5, yaw: 90 },
+export const COURT_DOORS: Record<
+  string,
+  { x: number; z: number; yaw: number; ahead?: [number, number] }
+> = {
+  plaza: { x: 19.5, z: 6.5, yaw: 90 },
+  // 대로 끝(옛 미술관 자리)의 법원. 문은 북쪽에 있고 나오면 남쪽을 본다 (scripts/bake/plazaref_court.py)
+  'plaza-ref': { x: 0, z: -22.5, yaw: 180, ahead: [0, -3] },
 }
 export const DOOR_RADIUS = 3
 

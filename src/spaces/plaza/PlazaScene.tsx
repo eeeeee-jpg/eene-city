@@ -1,3 +1,5 @@
+import { applySnowIn } from '../../core/materials/snow'
+import { vendingBlock } from '../vending/layout'
 import { useGLTF, useKTX2 } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
@@ -18,8 +20,14 @@ import { useEnvironmentStore } from '../../stores/environmentStore'
 export const PLAZA_MODEL = '/models/plaza/plaza.glb'
 export const PLAZA_LIGHTMAP = '/models/plaza/plaza_lightmap.ktx2'
 /** 건물 여섯 채가 둘러싼 광장과 해안 산책로까지만 걷는다. 그 밖은 옹벽과 언덕이다 (scripts/bake/enclose.py) */
-export const PLAZA_BOUNDS: Rect = { minX: -33.6, maxX: 33.6, minZ: -35.6, maxZ: 40 }
-const NO_BLOCKS: Rect[] = []
+// 해안도로는 터널 입구 8m 앞에서 멈춘다
+export const PLAZA_BOUNDS: Rect = { minX: -32, maxX: 38, minZ: -23.6, maxZ: 40 }
+/** 광장 동서쪽 건물 줄. 언덕은 충돌이 없어 건물 사이 틈을 막는다 */
+const PLAZA_BLOCKS: Rect[] = [
+  { minX: -40, maxX: -22, minZ: -24, maxZ: 18 },
+  { minX: 22, maxX: 46, minZ: -24, maxZ: 18 },
+  vendingBlock('plaza'),
+]
 /** scripts/bake/plaza_lightmap.py ENCODE 와 같아야 한다 */
 const LIGHTMAP_ENCODE = 2
 /** 라이트맵이 하늘빛을 이미 담고 있어 환경맵은 반사 위주로만 남긴다 */
@@ -33,7 +41,7 @@ export function PlazaScene({
   url = PLAZA_MODEL,
   lightmap = PLAZA_LIGHTMAP,
   bounds = PLAZA_BOUNDS,
-  blocks = NO_BLOCKS,
+  blocks = PLAZA_BLOCKS,
 }: {
   url?: string
   /** 구운 간접광. null이면 환경맵만 쓴다 */
@@ -56,19 +64,12 @@ export function PlazaScene({
       if (obj instanceof Mesh) {
         obj.castShadow = true
         obj.receiveShadow = true
-        // 때·얼룩 데칼: 표면 위 몇 mm에 뜬 반투명 판. 깊이를 쓰지 않고 앞으로 당겨 그려 깜빡임을 막는다
-        if (obj.userData.decal) {
-          obj.castShadow = false
-          const m = obj.material as Material
-          m.transparent = true
-          m.depthWrite = false
-          m.polygonOffset = true
-          m.polygonOffsetFactor = -2
-          m.polygonOffsetUnits = -2
-        }
+        // 때·얼룩 데칼(벽의 물자국과 먼지, 바닥의 얼룩과 웅덩이)은 그리지 않는다. 더러워 보인다는 사용자 판단 (2026-12-21)
+        if (obj.userData.decal) obj.visible = false
       }
     })
     applyInteriorWindowsIn(scene, sky, litRatio, rooms, daylight)
+    applySnowIn(scene)
   }, [scene, sky, litRatio, rooms, daylight])
 
   // 바다: 이름이 sea로 끝나는 메시 (plaza: sea, plaza-ref: ref_sea)

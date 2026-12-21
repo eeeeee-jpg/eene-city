@@ -2,7 +2,8 @@ import { useEffect, useState, type SyntheticEvent } from 'react'
 import { COURT_TEXT as T } from '../../data/spaces/court'
 import { useCityStore } from '../../stores/cityStore'
 import './court.css'
-import { COURT_DOORS, goTo } from './doors'
+import { leaveTo } from '../Door'
+import { COURT_DOORS } from './doors'
 import { EMBED_CSS, live, ORIGINAL_URL, type Original } from './embed'
 import { useTrialStore } from './trialStore'
 
@@ -36,10 +37,7 @@ export function TrialHud() {
   )
 }
 
-function leave(from: string) {
-  const door = COURT_DOORS[from] ?? COURT_DOORS.plaza!
-  goTo(from in COURT_DOORS ? from : 'plaza', { at: `${door.x},${door.z},${door.yaw}` })
-}
+const leave = (from: string) => leaveTo(COURT_DOORS, from)
 
 function Prompt({ label, onClick }: { label: string; onClick: () => void }) {
   return (

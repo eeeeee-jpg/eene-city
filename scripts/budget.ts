@@ -23,7 +23,15 @@ export const BUDGET = {
   video: 10 * MB,
 }
 
-const SPACES = ['cafe', 'court', 'cinema', 'company', 'museum', 'senior-center']
+const SPACES = [
+  'cafe',
+  'court',
+  'cinema',
+  'company',
+  'museum',
+  'senior-center',
+  'vending',
+]
 /** 첫 화면에 같이 받는 폴더들 */
 const INITIAL = ['models/plaza', 'models/alien', 'textures', 'hdri', 'lut', 'basis']
 

@@ -1,8 +1,9 @@
 """
 법정 라이트맵. court.py 다음에 court.blend에서 실행한다.
+다른 실내도 같이 쓴다: exec(open(이 파일).read(), {"NAME": "cinema"}) — 컬렉션과 결과 파일 이름이 NAME을 따른다.
 실내라 해도 하늘도 없다. 빛은 보이지 않는 천장 면광원과 벽등뿐이라 한 번에 굽는다.
 인코딩은 plaza_lightmap.py와 같다 (ENCODE로 나눠 감마 2.2). 웹의 Lightmap 컴포넌트를 같이 쓴다.
-결과: assets-src/lightmap/court_lightmap.png
+결과: assets-src/lightmap/<NAME>_lightmap.png
 """
 
 import os
@@ -13,10 +14,11 @@ import numpy as np
 
 ENCODE = 2.0
 SIZE, SAMPLES = 4096, 256  # 2048은 벽판 한 칸이 20픽셀이라 그림자가 계단졌다
-OUT = r"C:\Users\user\Documents\GitHub\eene-city\assets-src\lightmap\court_lightmap.png"
+NAME = globals().get("NAME", "court")
+OUT = rf"C:\Users\user\Documents\GitHub\eene-city\assets-src\lightmap\{NAME}_lightmap.png"
 
 scene = bpy.context.scene
-targets = [o for o in bpy.data.collections["court"].objects if o.type == "MESH" and "plate" not in o.name]
+targets = [o for o in bpy.data.collections[NAME].objects if o.type == "MESH" and "plate" not in o.name]
 for o in targets:
     uvs = o.data.uv_layers
     if "Lightmap" not in uvs:
@@ -35,7 +37,7 @@ bpy.ops.uv.select_all(action="SELECT")
 bpy.ops.uv.pack_islands(margin=0.002, rotate=False, shape_method="AABB")
 bpy.ops.object.mode_set(mode="OBJECT")
 
-img = bpy.data.images.get("court_lightmap") or bpy.data.images.new("court_lightmap", SIZE, SIZE, float_buffer=True)
+img = bpy.data.images.get(f"{NAME}_lightmap") or bpy.data.images.new(f"{NAME}_lightmap", SIZE, SIZE, float_buffer=True)
 nodes = []
 for m in {s.material for o in targets for s in o.material_slots if s.material}:
     n = m.node_tree.nodes.new("ShaderNodeTexImage")
@@ -79,7 +81,7 @@ for ax in (0, 1):
 print("bake", round(time.time() - t), "s, mean", lm.mean(axis=(0, 1)).round(3), "p99", np.percentile(lm, 99).round(3))
 enc = np.clip(lm / ENCODE, 0, 1) ** (1 / 2.2)
 out = np.concatenate([enc, np.ones((SIZE, SIZE, 1), np.float32)], axis=2)
-png = bpy.data.images.get("court_lightmap_png") or bpy.data.images.new("court_lightmap_png", SIZE, SIZE)
+png = bpy.data.images.get(f"{NAME}_lightmap_png") or bpy.data.images.new(f"{NAME}_lightmap_png", SIZE, SIZE)
 png.colorspace_settings.name = "Non-Color"
 png.pixels.foreach_set(out.ravel())
 png.filepath_raw = OUT

@@ -112,3 +112,6 @@ export const INDOOR: EnvironmentState = {
   fogDensity: 0,
   wetness: 0,
 }
+
+/** 자판기 방. 스포트라이트 하나만 구웠다. 하늘빛이 조금만 들어가도 벽의 명암이 사라진다 */
+export const VENDING_ROOM: EnvironmentState = { ...INDOOR, skyIntensity: 0.012 }

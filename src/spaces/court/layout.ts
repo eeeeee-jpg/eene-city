@@ -46,6 +46,8 @@ export const TRIAL_FOV = 62
 export const SEAT_REACH = { x: -4.7, z: 4.6, radius: 2.2 }
 /** 문 앞. 이 안에 서면 "나가기"가 뜬다 */
 export const EXIT_REACH = { x: 0, z: 10.2, radius: 1.6 }
+/** 걸어 다닐 범위: 벽 안쪽. 문은 장식이라 충돌이 없어서 문 자리로 방 밖에 나가지 않게 막는다 */
+export const COURT_BOUNDS = { minX: -8, maxX: 8, minZ: -11, maxZ: 11 }
 /** 들어섰을 때 서는 자리와 방향 (발, yaw) */
 export const COURT_START: [number, number, number, number] = [0, 0, 9.4, 0]
 

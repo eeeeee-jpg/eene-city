@@ -47,7 +47,10 @@ HTML 파일 하나로 만들었습니다. 외부 라이브러리와 서버가 �
     ],
   },
   // 자리: docs/decisions.md "건물과 콘텐츠 배정". 본문을 받으면 채운다
-  pending('alien-friend', 'alien-friend', '외계인이 등장하는 웹게임'), // 영화관
+  {
+    ...pending('alien-friend', 'alien-friend', '외계인이 등장하는 웹게임'), // 영화관
+    links: [{ label: '게임 하기', url: 'https://ufo-friend.vercel.app' }],
+  },
   pending('godok', '고독'), // 현대미술관
   pending(
     'senior-club',
@@ -56,7 +59,11 @@ HTML 파일 하나로 만들었습니다. 외부 라이브러리와 서버가 �
   ), // 8090 노인정
   pending('starbucks-ux', 'starbucks-ux'), // 카페
   pending('no-such-company', 'no-such-company'), // 가상 회사
-  pending('gamss', '감쓰', '앱인토스에 출시한 앱'), // 길거리 쓰레기통
+  {
+    ...pending('gamss', '감쓰', '앱인토스에 출시한 앱'), // 길거리 쓰레기통
+    // 토스 미니앱 공개 상세 페이지. 데스크톱 브라우저에서도 열린다
+    links: [{ label: '토스에서 보기', url: 'https://tossminiapp.com/d/gamss' }],
+  },
   pending('offdot', '오프닷', '케이팝 팬을 위한 성지순례 가이드 앱 기획과 디자인'), // 광고판
   pending('detour', '디투어'), // 기차
   pending('resume', 'resume'), // 전광판

@@ -1,0 +1,31 @@
+/* 예고편이 끝나면 스크린 자리에서 열려 화면 전체로 커지는 게임 */
+.cinema-game {
+  position: absolute;
+  border: 0;
+  pointer-events: auto;
+  background: var(--court-ink);
+  animation: cinema-open 3.5s ease-in-out both;
+}
+@keyframes cinema-open {
+  from {
+    left: calc((1 - var(--fill)) * 50vw);
+    top: calc(var(--top) * 100vh);
+    width: calc(var(--fill) * 100vw);
+    height: calc(var(--fill) * 100vw * 9 / 16);
+    opacity: 0;
+  }
+  20% {
+    left: calc((1 - var(--fill)) * 50vw);
+    top: calc(var(--top) * 100vh);
+    width: calc(var(--fill) * 100vw);
+    height: calc(var(--fill) * 100vw * 9 / 16);
+    opacity: 1;
+  }
+  to {
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 1;
+  }
+}

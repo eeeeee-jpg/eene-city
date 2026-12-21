@@ -12,13 +12,14 @@ import {
   type Texture,
 } from 'three'
 import { withKTX2 } from '../../core/loaders'
-import { colliders, collidersFrom } from '../../core/player/collision'
+import { colliders, collidersFrom, fence } from '../../core/player/collision'
 import { EYE_HEIGHT, input } from '../../core/player/input'
 import { Lightmap } from '../plaza/PlazaScene'
 import { live, liftOf, toWorld } from './embed'
 import {
   CLOSEUP_FOV,
   EXIT_REACH,
+  COURT_BOUNDS,
   JUROR_COLORS,
   LOOK_AHEAD,
   LOOK_JUDGE,
@@ -51,7 +52,7 @@ export function CourtScene() {
     scene.traverse((obj) => {
       if (obj instanceof Mesh) obj.receiveShadow = false
     })
-    colliders.splice(0, colliders.length, ...collidersFrom(scene))
+    colliders.splice(0, colliders.length, ...collidersFrom(scene), ...fence(COURT_BOUNDS))
     return () => {
       colliders.length = 0
     }

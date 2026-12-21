@@ -214,12 +214,13 @@ def join_meshes(name, items):
     return out
 
 
-def text_mesh(name, body, font, height, depth, material):
+def text_mesh(name, body, font, height, depth, material, res=12):
     """돌출 글자 메시. 서 있는 글자: 글줄은 +X, 위는 +Z, 앞면은 -Y. 가운데 아래가 원점."""
     cu = bpy.data.curves.new(name, "FONT")
     cu.body = body
     cu.font = bpy.data.fonts.load(os.path.join(FONTS, font), check_existing=True)
     cu.size = height
+    cu.resolution_u = res  # 곡선을 나누는 수. 작은 글자는 낮춰 면을 줄인다
     cu.extrude = depth / 2
     cu.align_x = "CENTER"
     ob = bpy.data.objects.new(name + "_tmp", cu)

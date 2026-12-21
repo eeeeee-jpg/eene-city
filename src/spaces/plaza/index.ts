@@ -13,4 +13,4 @@ const plaza: Space = {
 export default plaza
 
 /** 첫 장면: 해안도로 택시 옆, 동쪽을 본다. 왼쪽이 광장, 오른쪽이 바다 (three 좌표, 발 기준) */
-export const PLAZA_START: [number, number, number, number] = [-25, 0, 20.7, -Math.PI / 2]
+export const PLAZA_START: [number, number, number, number] = [-20, 0, 20.7, -Math.PI / 2]

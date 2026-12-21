@@ -1,0 +1,100 @@
+.vending-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font);
+  color: var(--text);
+  z-index: 10;
+}
+/* 등 하나가 자판기만 비추는 방: 화면 가장자리를 어둡게 떨군다 */
+.vending-room::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, transparent 38%, var(--shade) 100%);
+}
+.vending-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-4);
+  margin: 0;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.3em;
+  color: var(--court-paper);
+  text-shadow: 0 1px 6px var(--shade);
+}
+.vending-page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100%, max(52%, 420px));
+  box-sizing: border-box;
+  padding: var(--space-5);
+  overflow-y: auto;
+  pointer-events: auto;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  line-height: 1.7;
+  animation: vending-in 0.35s ease-out both;
+}
+@keyframes vending-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-5));
+  }
+}
+.vending-page h1 {
+  margin: 0 0 var(--space-2);
+  font-size: 32px;
+}
+.vending-page h2 {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: 16px;
+  color: var(--accent);
+}
+.vending-page p {
+  margin: 0 0 var(--space-2);
+}
+.vending-summary,
+.vending-meta {
+  color: var(--text-dim);
+}
+.vending-soon {
+  margin: var(--space-5) 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+}
+.vending-links a {
+  margin-right: var(--space-3);
+  color: var(--accent);
+}
+.vending-hud .vending-leave {
+  position: absolute;
+  /* 왼쪽 위는 작업 목록 단추 자리다 */
+  top: var(--space-3);
+  right: var(--space-3);
+  pointer-events: auto;
+  background: var(--panel);
+}
+.vending-leave,
+.vending-page button {
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.vending-page button {
+  margin-top: var(--space-4);
+}

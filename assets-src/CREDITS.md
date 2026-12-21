@@ -27,6 +27,8 @@
 | `blend/plaza-ref.blend` 안 `fur_*` 메시 | Poly Haven 모델 `outdoor_table_chair_set_01`, `modern_arm_chair_01`, `sofa_02`, `modern_coffee_table_01`, `BarberShopChair_01`, `marble_bust_01`, `antique_ceramic_vase_01`, `bronze_whale_statue`, `metal_office_desk` (polyhaven.com) | CC0 | 2026-12-18 | 레퍼런스 버전 실내 가구 |
 | `textures/walnut_veneer/`, `textures/velour_velvet/` | Poly Haven (polyhaven.com) | CC0 | 2026-12-18 | 법정 목재, 벽판·카펫 |
 | `love-court/` | 본인 프로젝트 `eeeeee-jpg/love-court` (github.com). 글꼴 Galmuri는 SIL OFL 1.1 (`fonts/LICENSE.txt`). 효과음·배경음(`gavel`, `ping`, `keyboard`, `alien`, `angry-cat`, `warning`, `people-talking-in-cinema-…`)의 원 출처는 확인 안 됨 | 본인 제작 / OFL | 2026-12-18 | 법원의 연애재판: 원작 전체를 그대로 띄운다 (`public/love-court/`, 2D 배경 그림 두 장 제외) |
+| `textures/green_metal_rust/`, `textures/worn_enamel/`(앞의 것을 회색으로 펴고 거칠기를 낮춘 파생) | Poly Haven `green_metal_rust` (polyhaven.com) | CC0 | 2026-12-21 | 자판기 몸통의 낡은 칠 |
+| `public/models/vending/comfy_cafe_1k.hdr` | Poly Haven `comfy_cafe` (polyhaven.com) | CC0 | 2026-12-21 | 자판기 방의 크롬·칠 반사 |
 
 직접 만든 것(출처 없음): 야자수, 택시, 트램, 주차 차량, 점포 전면, 간판 글자. 간판 글꼴은 Windows 기본 글꼴을
 메시로 바꿔 썼다(글꼴 파일은 배포하지 않는다).
