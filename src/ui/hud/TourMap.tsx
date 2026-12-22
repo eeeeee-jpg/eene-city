@@ -12,6 +12,7 @@ import {
 } from '../../data/tour'
 import { isTouch } from '../../core/quality'
 import { startedAt } from '../../sandbox/start'
+import { INTRO_DONE } from '../../spaces/plaza/introPose'
 import { ART, Frame, Land } from './TourArt'
 import './tour-map.css'
 
@@ -29,9 +30,18 @@ const [startX, startY] = [sx(TOUR_START[1]), TOUR_START[0]]
  */
 export function TourMap() {
   const [state, setState] = useState<'open' | 'closing' | 'closed'>(
-    startedAt ? 'closed' : 'open',
+    // 입장 인트로(차를 타고 들어오는 장면)를 가리지 않게, 차에서 내린 뒤에 뜬다. 인트로가 없으면 바로 뜬다
+    !startedAt && matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'open'
+      : 'closed',
   )
   const fold = () => setState((s) => (s === 'open' ? 'closing' : s))
+
+  useEffect(() => {
+    const open = () => setState('open')
+    window.addEventListener(INTRO_DONE, open)
+    return () => window.removeEventListener(INTRO_DONE, open)
+  }, [])
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

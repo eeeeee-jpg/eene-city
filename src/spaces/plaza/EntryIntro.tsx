@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { CanvasTexture, SRGBColorSpace } from 'three'
 import { input } from '../../core/player/input'
 import { WELCOME_SIGN } from '../../data/spaces'
-import { headingYaw, INTRO_SECONDS, introPose } from './introPose'
+import { headingYaw, INTRO_DONE, INTRO_SECONDS, introPose } from './introPose'
 
 const BOARD = { width: 9, height: 2.4, y: 5.9 }
 const POST = 0.3
@@ -116,7 +116,11 @@ export function Intro({
     const p = introPose(t.current, from, to)
     camera.position.set(p.x, p.y, p.z)
     camera.rotation.set(0, p.yaw, 0)
-    if (t.current >= 1) input.frozen = false
+    if (t.current >= 1) {
+      input.frozen = false
+      // 차에서 내린 뒤에 투어 맵이 뜬다 (TourMap 이 듣는다)
+      window.dispatchEvent(new Event(INTRO_DONE))
+    }
   })
 
   return <WelcomeSign at={sign} yaw={headingYaw(to[0] - from[0], 0)} span={span} />

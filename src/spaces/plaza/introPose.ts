@@ -2,6 +2,8 @@ import { EYE_HEIGHT } from '../../core/player/input'
 
 /** 입장 인트로 길이(초). 5초를 넘기지 않는다 */
 export const INTRO_SECONDS = 4.5
+/** 인트로가 끝나 차에서 내렸을 때 window 에 쏘는 이벤트 이름 */
+export const INTRO_DONE = 'intro-done'
 /** 차에 앉은 눈높이 */
 const SEAT_HEIGHT = 1.15
 
