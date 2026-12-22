@@ -3,11 +3,14 @@ import { caseOf } from '../../data/portfolio'
 import {
   TOUR_FOUNTAIN,
   TOUR_KEYS,
+  TOUR_KEYS_TOUCH,
   TOUR_START,
   TOUR_STOPS,
   TOUR_TEXT as T,
   TOUR_TIPS,
+  TOUR_TIPS_TOUCH,
 } from '../../data/tour'
+import { isTouch } from '../../core/quality'
 import { startedAt } from '../../sandbox/start'
 import { ART, Frame, Land } from './TourArt'
 import './tour-map.css'
@@ -144,7 +147,7 @@ export function TourMap() {
           <p className="tour-intro">{T.intro}</p>
           <h2>{T.keysTitle}</h2>
           <dl className="tour-keys">
-            {TOUR_KEYS.map(([k, v]) => (
+            {(isTouch() ? TOUR_KEYS_TOUCH : TOUR_KEYS).map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
                 <dd>{v}</dd>
@@ -153,7 +156,7 @@ export function TourMap() {
           </dl>
           <h2>{T.tipsTitle}</h2>
           <ul className="tour-tips">
-            {TOUR_TIPS.map((t) => (
+            {(isTouch() ? TOUR_TIPS_TOUCH : TOUR_TIPS).map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>

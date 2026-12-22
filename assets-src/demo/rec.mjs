@@ -14,10 +14,15 @@ let id = 0
 const wait = new Map()
 const frames = []
 const marks = []
+const errs = []
 let recording = false
 ws.onmessage = (m) => {
   const d = JSON.parse(m.data)
   if (d.id && wait.has(d.id)) { wait.get(d.id)(d.result ?? d.error); wait.delete(d.id) }
+  if (d.method === 'Runtime.exceptionThrown') errs.push('EXC ' + (d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text).slice(0, 300))
+  if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') errs.push('ERR ' + d.params.args.map((a) => a.value ?? a.description ?? '').join(' ').slice(0, 300))
+  if (d.method === 'Network.loadingFailed' && !d.params.canceled) errs.push('NET ' + d.params.errorText)
+  if (d.method === 'Network.responseReceived' && d.params.response.status >= 400) errs.push('HTTP ' + d.params.response.status + ' ' + d.params.response.url)
   if (d.method === 'Page.screencastFrame') {
     send('Page.screencastFrameAck', { sessionId: d.params.sessionId })
     if (!recording) return
@@ -44,12 +49,25 @@ const api = {
   },
   wheel: (x, y, dy) => send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY: dy }),
   js: async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value,
+  errs,
+  touch: async (x, y, hold = 0.08) => { await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] }); await sleep(hold); await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) },
+  drag: async (x0, y0, x1, y1, s = 0.6, keep = 0) => { await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0, id: 1 }] }); for (let i = 1; i <= 10; i++) { await sleep(s / 10); await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + ((x1 - x0) * i) / 10, y: y0 + ((y1 - y0) * i) / 10, id: 1 }] }) } await sleep(keep); await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) },
   rec: (on) => { recording = on },
   mark: (label) => marks.push([label, frames.length]),
   shot: async (name) => { const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); fs.writeFileSync(path.join(out, name + '.jpg'), Buffer.from(r.data, 'base64')) },
 }
 await send('Page.enable')
-await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false })
+await send('Runtime.enable')
+await send('Network.enable')
+const M = process.env.MOBILE
+if (M) {
+  const [w, h] = M.split('x').map(Number)
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true })
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
+} else {
+  await send('Emulation.setTouchEmulationEnabled', { enabled: false })
+  await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false })
+}
 await send('Page.startScreencast', { format: 'jpeg', quality: 88, everyNthFrame: 1 })
 const scene = (await import(pathToFileURL(path.resolve(sceneFile)).href)).default
 await scene(api)

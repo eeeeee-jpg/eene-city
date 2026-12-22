@@ -1,6 +1,7 @@
 import { Environment, PerformanceMonitor, Sky } from '@react-three/drei'
-import { Canvas } from '@react-three/fiber'
-import { Suspense, useState, type ReactNode } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
+import { Suspense, useEffect, useState, type ReactNode } from 'react'
+import { PerspectiveCamera } from 'three'
 import { useEnvironmentStore } from '../stores/environmentStore'
 import { installHeightFog } from './heightFog'
 import { Player } from './player/Player'
@@ -64,6 +65,7 @@ export function Stage({
           // 해가 낮으면 빛이 바닥을 스치듯 들어와 줄무늬(그림자 여드름)가 생긴다
           shadow-normalBias={0.05}
         />
+        <PortraitFov />
         {player && <Player start={player} />}
         <Suspense fallback={null}>
           {env.skyHdri ? (
@@ -89,4 +91,18 @@ export function Stage({
       {player && touch && <TouchControls />}
     </>
   )
+}
+
+/** 세로 화면에서는 좌우가 너무 좁게 보인다: 가로 시야가 가로 화면의 세로 시야(70도)만큼은 되게 넓힌다 */
+function PortraitFov() {
+  const camera = useThree((s) => s.camera)
+  const aspect = useThree((s) => s.size.width / s.size.height)
+  useEffect(() => {
+    if (!(camera instanceof PerspectiveCamera)) return
+    const half = Math.tan((70 * Math.PI) / 360)
+    camera.fov =
+      aspect < 1 ? Math.min(100, (Math.atan(half / aspect) * 360) / Math.PI) : 70
+    camera.updateProjectionMatrix()
+  }, [camera, aspect])
+  return null
 }

@@ -95,3 +95,26 @@
   padding: var(--space-1) var(--space-3);
   font-size: 14px;
 }
+
+/* 손가락으로 쓰는 기기에는 자판이 없다: 안내 단추의 E 를 숨긴다 */
+@media (pointer: coarse) {
+  .court-prompt kbd {
+    display: none;
+  }
+}
+/* 안내 단추가 둘일 때(휴대폰의 앉기와 나가기) 겹치지 않게 둘째를 아래에 둔다 */
+.court-hud > .court-prompt + .court-prompt {
+  bottom: 9%;
+}
+/* 세로로 든 휴대폰: 재판은 가로 3:2 무대라 너무 작게 나온다. 화면을 눕혀 그린다 (기기를 돌려 본다) */
+@media (orientation: portrait) and (pointer: coarse) {
+  .court-site {
+    inset: auto;
+    top: 0;
+    left: 100%;
+    width: 100dvh;
+    height: 100vw;
+    transform: rotate(90deg);
+    transform-origin: top left;
+  }
+}

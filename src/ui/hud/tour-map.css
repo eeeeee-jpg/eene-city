@@ -8,6 +8,8 @@
 }
 .tour-open {
   display: grid;
+  /* 칸 높이를 화면 높이로 정해 둔다. 안 그러면 입장권의 100% 가 내용 높이가 되어 낮은 화면에서 넘친다 */
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding: var(--space-4);
   pointer-events: auto;
@@ -429,6 +431,10 @@
   opacity: 0.85;
 }
 .tour .tour-start {
+  /* 화면이 낮아 글이 넘쳐도(눕힌 휴대폰) 접는 단추는 늘 보이게 아래에 붙인다 */
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   flex: none;
   margin-top: auto;
   padding: var(--space-3);
@@ -482,9 +488,21 @@
   }
 }
 @media (max-width: 720px) {
+  .tour-open {
+    padding: var(--space-2);
+  }
   .tour-card {
     flex-direction: column;
+    height: 100%;
+    padding: var(--space-3) var(--space-4) 0;
     overflow-y: auto;
+  }
+  /* 접는 단추가 화면 밖으로 밀리지 않게 입장권 아래에 붙여 둔다 */
+  .tour-start {
+    position: sticky;
+    bottom: var(--space-3);
+    z-index: 1;
+    margin-bottom: var(--space-3);
   }
   .tour-main {
     padding: 0;
@@ -502,5 +520,18 @@
     overflow: visible;
     border-left: 0;
     border-top: 3px dashed var(--tour-cream);
+  }
+}
+
+/* 손가락으로 쓰는 기기에는 자판이 없다 */
+@media (pointer: coarse) {
+  .tour-icon kbd {
+    display: none;
+  }
+}
+/* 좁은 화면: 패널이나 자판기 안내가 떠 있으면 지도 단추가 글을 가린다 */
+@media (max-width: 720px) {
+  body:has(.case-panel, .vending-page, .vending-hint) .tour-icon {
+    display: none;
   }
 }

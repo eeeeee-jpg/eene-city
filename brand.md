@@ -38,7 +38,7 @@ EENE CITY. 걸어 다니며 보는 포트폴리오다. 자세한 룩 규칙은 `
 ## 이름
 
 - 도시: EENE CITY (입장할 때 지나는 표지판 `WELCOME TO EENE CITY`)
-- 작업 목록의 제목은 `src/data/portfolio.ts`에만 있다.
+- 프로젝트 제목은 `src/data/portfolio.ts`에만 있다.
 
 ## 하지 않는 것
 

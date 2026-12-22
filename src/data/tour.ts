@@ -24,9 +24,21 @@ export const TOUR_KEYS: [string, string][] = [
   ['THIS MAP', 'M'],
 ]
 
+/** 손가락으로 쓰는 기기의 조작 안내 */
+export const TOUR_KEYS_TOUCH: [string, string][] = [
+  ['MOVE', 'DRAG LEFT SIDE'],
+  ['LOOK', 'DRAG RIGHT SIDE'],
+  ['ENTER / OPEN', 'TAP'],
+]
+
 export const TOUR_TIPS = [
   'Blinking lights mean you can press E.',
   'A "coming soon" sign means the project is not open yet.',
+]
+
+export const TOUR_TIPS_TOUCH = [
+  'Blinking lights mean you can tap to open.',
+  TOUR_TIPS[1]!,
 ]
 
 /** 시작 자리 (도시 좌표 x, z) */

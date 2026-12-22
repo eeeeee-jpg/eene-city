@@ -199,3 +199,24 @@
   --line: var(--paper-line);
   color: var(--text);
 }
+
+/* 좁은 화면: 패널이 화면을 다 덮는다. 닫기 단추를 화면 왼쪽 끝 안쪽에 붙이고, 펼치기는 필요 없다 */
+@media (max-width: 720px) {
+  .panel-tabs {
+    right: auto;
+    left: 0;
+  }
+  .panel-tabs button {
+    padding: var(--space-4) var(--space-3);
+    border: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .panel-tabs button:first-child:not(:last-child) {
+    display: none;
+  }
+  .case-panel,
+  .vending-page {
+    padding-left: var(--space-5);
+  }
+}

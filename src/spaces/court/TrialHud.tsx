@@ -1,4 +1,5 @@
 import { useEffect, useState, type SyntheticEvent } from 'react'
+import { isTouch } from '../../core/quality'
 import { COURT_TEXT as T } from '../../data/spaces/court'
 import { useCityStore } from '../../stores/cityStore'
 import './court.css'
@@ -12,6 +13,7 @@ export function TrialHud() {
   const phase = useTrialStore((s) => s.phase)
   const nearby = useTrialStore((s) => s.near)
   const from = new URLSearchParams(location.search).get('from') ?? 'plaza-ref'
+  const [touch] = useState(isTouch)
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -28,11 +30,12 @@ export function TrialHud() {
   if (phase === 'trial') return <Trial />
   return (
     <div className="court-hud">
-      {nearby === 'seat' && (
+      {/* 손가락으로는 좁은 통로를 걸어 자리까지 가기 어렵다: 어디서든 바로 앉게 한다 */}
+      {(nearby === 'seat' || touch) && (
         <Prompt label={T.sit} onClick={useTrialStore.getState().sit} />
       )}
       {nearby === 'exit' && <Prompt label={T.exit} onClick={() => leave(from)} />}
-      {nearby !== 'seat' && <p className="court-hint">{T.sitHint}</p>}
+      {nearby !== 'seat' && !touch && <p className="court-hint">{T.sitHint}</p>}
     </div>
   )
 }
