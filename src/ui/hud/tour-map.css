@@ -1,0 +1,506 @@
+.tour {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font-serif);
+  color: var(--tour-ink);
+  z-index: 11;
+}
+.tour-open {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  pointer-events: auto;
+  background: var(--shade);
+  animation: tour-dim 0.4s ease-out both;
+}
+.tour-closing {
+  animation: tour-dim 0.35s ease-in reverse both;
+}
+.tour button {
+  cursor: pointer;
+}
+/* 통과된 글자 스타일: 크림색 굵은 글자, 먹선, 붉은 그림자 */
+.tour-stub h1,
+.tour-icon {
+  font-family: var(--font-board);
+  color: var(--tour-cream);
+  -webkit-text-stroke: 1.5px var(--tour-ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--tour-red);
+}
+/* 접힌 모습: 왼쪽 아래에 고정된 작은 입장권. 왼쪽 위는 작업 목록 단추 자리다 */
+.tour-icon {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  pointer-events: auto;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  background: var(--tour-pink);
+  border: 2px dashed var(--tour-cream);
+  border-radius: var(--space-1);
+  box-shadow: 0 var(--space-1) var(--space-2) var(--shade);
+}
+.tour-icon kbd {
+  padding: 0 var(--space-1);
+  font-family: var(--font-caps);
+  font-size: 12px;
+  color: var(--tour-red);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background: var(--tour-cream);
+  border-radius: var(--space-1);
+}
+/* 분홍 입장권. 양옆에 뜯는 구멍이 나 있고, 접혀 있다가 가운데에서 양옆으로 펴진다 */
+.tour-card {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: min(1200px, 100%);
+  height: min(650px, 100%);
+  padding: var(--space-4) var(--space-5);
+  background: var(--tour-pink);
+  mask:
+    radial-gradient(circle 9px at 0 18px, transparent 96%, #000) 0 0 / 51% 36px no-repeat
+      repeat,
+    radial-gradient(circle 9px at 100% 18px, transparent 96%, #000) 100% 0 / 51% 36px
+      no-repeat repeat;
+  animation: tour-unfold 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* 빛 바랜 종이: 종이 결(그레인)을 곱하고 가장자리를 누렇게 바랜다 */
+.tour-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, var(--tour-fade) 135%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .16 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+/* 건물 그림도 인쇄물처럼 바랜다 */
+.tour-map image {
+  filter: sepia(0.3) saturate(0.78) contrast(0.94);
+  opacity: 0.94;
+}
+.tour-closing .tour-card {
+  animation: tour-fold 0.35s ease-in both;
+}
+/* 왼쪽: 그림 지도와 자리 설명 */
+.tour-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-right: var(--space-4);
+}
+.tour-map {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  /* 땅색은 그림의 테두리 안에만 칠한다. 화면 비율이 달라 남는 띠는 입장권 색 그대로 둔다 */
+}
+.tour-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 그림: 모든 면에 갈색 손그림 선을 두른다 */
+.tour-map :is(rect, path, circle, ellipse) {
+  stroke: var(--tour-line);
+  stroke-width: 0.22;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tour-map .n {
+  stroke: none;
+}
+.tour-map .thin {
+  fill: none;
+  stroke-width: 0.2;
+}
+.c-ground {
+  fill: var(--tour-ground);
+}
+.c-cream {
+  fill: var(--tour-cream);
+}
+.c-white {
+  fill: var(--tour-white);
+}
+.c-pink {
+  fill: var(--tour-pink);
+}
+.c-red {
+  fill: var(--tour-red);
+}
+.c-teal {
+  fill: var(--tour-teal);
+}
+.c-mustard {
+  fill: var(--tour-mustard);
+}
+.c-brick {
+  fill: var(--tour-brick);
+}
+.c-navy {
+  fill: var(--tour-navy);
+}
+/* 전광판: 지도에서는 바랜 남색으로 */
+.c-blue {
+  fill: var(--tour-navy);
+}
+.c-mauve {
+  fill: var(--tour-mauve);
+}
+.c-sage {
+  fill: var(--tour-sage);
+}
+.c-pine {
+  fill: var(--tour-sage-deep);
+}
+.c-grass {
+  fill: var(--tour-grass);
+}
+.c-sand {
+  fill: var(--tour-sand);
+}
+.c-sea {
+  fill: var(--tour-sea);
+}
+.c-glass {
+  fill: var(--tour-glass);
+}
+.c-line {
+  fill: var(--tour-line);
+}
+.tour-map .c-stroke-cream {
+  stroke: var(--tour-cream);
+  stroke-width: 0.3;
+}
+.tour-map .c-stroke-teal {
+  stroke: var(--tour-teal);
+  stroke-width: 0.35;
+}
+.tour-map .c-stroke-red {
+  stroke: var(--tour-red);
+  stroke-width: 0.25;
+}
+.c-rock {
+  fill: var(--tour-rock);
+}
+.tour-map .c-stroke-sea {
+  stroke: var(--tour-sea);
+  stroke-width: 0.4;
+}
+.tour-map text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: var(--font-caps);
+  font-weight: 700;
+  fill: var(--tour-cream);
+}
+.tour-map .map-name {
+  letter-spacing: 0.12px;
+}
+.tour-map .map-name-red {
+  fill: var(--tour-red);
+}
+.tour-map .map-name-teal {
+  fill: var(--tour-teal);
+}
+.tour-map .map-name-ink {
+  fill: var(--tour-line);
+}
+.tour-map .map-blade {
+  font-size: 1.35px;
+}
+.tour-map .map-sea-name {
+  font-size: 2.2px;
+  letter-spacing: 1px;
+}
+.tour-map .map-dash {
+  fill: none;
+  stroke-dasharray: 1.4 1.4;
+  stroke-width: 0.2;
+}
+.tour-map .map-route {
+  fill: none;
+  stroke: var(--tour-red);
+  stroke-width: 0.7;
+  stroke-dasharray: 0.1 1.6;
+}
+.tour-map :is(.map-arrow, .map-dot) {
+  fill: var(--tour-red);
+  stroke: var(--tour-cream);
+  stroke-width: 0.3;
+}
+.tour-map .map-here {
+  font-family: var(--font-script);
+  font-size: 3.6px;
+  font-weight: 400;
+  text-anchor: start;
+  fill: var(--tour-line);
+}
+.tour-map .map-stamp rect {
+  fill: var(--tour-cream);
+  stroke: var(--tour-red);
+  stroke-width: 0.45;
+}
+.tour-map .map-stamp text {
+  font-size: 1.75px;
+  letter-spacing: 0.25px;
+  fill: var(--tour-red);
+}
+/* 건물 이름표: 번호 옆에 갈색 대문자, 크림색 테를 둘러 산 위에서도 읽힌다 */
+.tour-map .map-tag {
+  font-size: 2.1px;
+  letter-spacing: 0.2px;
+  text-anchor: start;
+  fill: var(--tour-line);
+  paint-order: stroke;
+  stroke: var(--tour-cream);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.tour-map .map-num {
+  fill: var(--tour-red);
+  stroke: var(--tour-cream);
+  stroke-width: 0.45;
+}
+.tour-map .map-num-text {
+  font-family: var(--font-board);
+  font-size: 2.6px;
+}
+.tour-map .map-frame {
+  fill: none;
+  stroke: var(--tour-teal);
+  stroke-width: 2;
+}
+.tour-map .map-frame-in {
+  fill: none;
+  stroke: var(--tour-cream);
+  stroke-width: 0.3;
+}
+/* 자리 설명: 번호, 이름, 거기서 보는 것 */
+.tour-stops {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3) var(--space-3);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--tour-red);
+}
+.tour-stops li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+.tour-stops i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-family: var(--font-board);
+  font-size: 13px;
+  font-style: normal;
+  color: var(--tour-cream);
+  background: var(--tour-red);
+  border-radius: 50%;
+}
+.tour-stops b {
+  overflow: hidden;
+  font-family: var(--font-caps);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--tour-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tour-stops span {
+  overflow: hidden;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--tour-red);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tour-off i {
+  opacity: 0.45;
+}
+.tour-off b {
+  opacity: 0.55;
+}
+.tour-off span {
+  font-family: var(--font-caps);
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  color: var(--tour-ink);
+  opacity: 0.55;
+}
+/* 오른쪽: 입장권 꼬리. 사이트 이용 안내 */
+.tour-stub {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 280px;
+  padding-left: var(--space-4);
+  overflow-y: auto;
+  border-left: 2px dashed var(--tour-cream);
+}
+.tour-kicker {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--tour-red);
+}
+.tour-stub h1 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 48px;
+  line-height: 1;
+}
+.tour-stub em {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tour-red);
+}
+.tour-intro {
+  margin: var(--space-2) 0 var(--space-2);
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.tour-stub h2 {
+  margin: var(--space-4) 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  font-family: var(--font-caps);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--tour-ink);
+  border-bottom: 1px solid var(--tour-red);
+}
+.tour-keys {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+.tour-keys div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.tour-keys dt {
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+.tour-keys dd {
+  margin: 0;
+  font-family: var(--font-caps);
+  padding: 1px var(--space-2);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--tour-red);
+  background: var(--tour-cream);
+  border-radius: var(--space-1);
+}
+.tour-tips {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-3);
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.tour .tour-start {
+  flex: none;
+  margin-top: auto;
+  padding: var(--space-3);
+  font-family: var(--font-caps);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--tour-cream);
+  background: var(--tour-red);
+  border: 0;
+  border-radius: var(--space-1);
+  box-shadow: 0 3px 0 var(--tour-ink);
+}
+@keyframes tour-dim {
+  from {
+    background: transparent;
+  }
+}
+@keyframes tour-unfold {
+  0% {
+    clip-path: inset(0 33.3% 0 33.3%);
+    transform: scale(0.5) rotate(-4deg);
+    opacity: 0;
+  }
+  45% {
+    clip-path: inset(0 33.3% 0 33.3%);
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+/* 접으면 왼쪽 아래 단추 쪽으로 줄어든다 */
+@keyframes tour-fold {
+  40% {
+    clip-path: inset(0 33.3% 0 33.3%);
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 33.3% 0 33.3%);
+    transform: translate(-42vw, 42vh) scale(0.08);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-card,
+  .tour-closing .tour-card {
+    animation-duration: 0.01s;
+  }
+}
+@media (max-width: 720px) {
+  .tour-card {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .tour-main {
+    padding: 0;
+  }
+  .tour-map {
+    flex: none;
+    aspect-ratio: 126 / 74;
+  }
+  .tour-stops {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tour-stub {
+    width: auto;
+    padding: var(--space-3) 0 0;
+    overflow: visible;
+    border-left: 0;
+    border-top: 3px dashed var(--tour-cream);
+  }
+}

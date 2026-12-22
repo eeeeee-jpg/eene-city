@@ -9,10 +9,10 @@ type Vec3 = [number, number, number]
 export const SCREEN = { center: [0, 3.825, -9.53] as Vec3, width: 8.8, height: 4.95 }
 /** 앉은 눈. 가운데 블록 한가운데 자리, 뒤에서 둘째 줄. 객석이 계단식이라 바닥이 0.78m 높다 */
 export const SEAT_EYE: Vec3 = [0, 1.98, 6.25]
-/** 스크린이 화면 폭에서 차지하는 비율 (사용자 요청: 60%) */
-export const SCREEN_FILL = 0.6
+/** 스크린이 화면 폭에서 차지하는 비율. 객석 가운데 뒤쪽에 앉아 앞줄들 너머로 보는 크기다 (사용자 요청, 앞서는 60%) */
+export const SCREEN_FILL = 0.46
 /** 스크린 위 끝과 화면 위 끝 사이 여백 (화면 높이 대비). 아래로 앞줄 의자가 보이게 스크린을 위로 붙인다 */
-export const TOP_MARGIN = 0.03
+export const TOP_MARGIN = 0.1
 /** 입장하고 예고편이 시작되기까지 (초) */
 export const TRAILER_DELAY = 2
 

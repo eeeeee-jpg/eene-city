@@ -12,6 +12,8 @@ assets-src/glb/
 # 과정 영상은 레포 밖에 둔다. 목록은 docs/process-index.md에.
 process/
 *.mp4
+# 영화관 예고편은 배포에 필요하다
+!public/videos/*.mp4
 
 # 4K HDRI 원본. 굽기용이라 게임에 안 실린다
 assets-src/hdri/

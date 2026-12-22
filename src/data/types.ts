@@ -29,6 +29,8 @@ export interface PortfolioCase {
   role: string
   period: string
   links?: { label: string; url: string }[]
+  /** 패널 안에 바로 띄울 주소 (직접 써 볼 수 있는 앱) */
+  embed?: string
 }
 
 export interface DialogueLine {

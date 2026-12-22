@@ -4,7 +4,7 @@ import { useCityStore } from '../../stores/cityStore'
 import './court.css'
 import { leaveTo } from '../Door'
 import { COURT_DOORS } from './doors'
-import { EMBED_CSS, live, ORIGINAL_URL, type Original } from './embed'
+import { ORIGINAL_URL } from './embed'
 import { useTrialStore } from './trialStore'
 
 /** 법정 화면: 걸어 다닐 때의 안내, 앉으면 원작 재판 */
@@ -55,34 +55,21 @@ function stand() {
 }
 
 /**
- * 원작 재판을 그대로 띄운다. 2D 법정만 가려서 뒤의 3D 법정이 보이고,
- * 화면·대사·소리·진행(◀ ▶)은 전부 원작의 것이다.
+ * 배심원석에 앉으면 원작 연애재판 사이트가 그대로 화면에 뜬다 (2026-12-22 사용자 지시).
+ * 전에는 2D 법정을 가리고 3D 법정과 섞었다. 그 다리(embed.ts 의 EMBED_CSS, live)는 지우지 않고 남겼다
  */
 function Trial() {
   const [ready, setReady] = useState(false)
-  useEffect(
-    () => () => {
-      live.original = null
-    },
-    [],
-  )
 
   const loaded = (e: SyntheticEvent<HTMLIFrameElement>) => {
     const win = e.currentTarget.contentWindow as Window & typeof globalThis
-    const style = win.document.createElement('style')
-    style.textContent = EMBED_CSS
-    win.document.head.append(style)
-    // 원작의 최상위 const 는 window 에 붙지 않아서 그 문서 안에서 읽어 온다
-    live.original = new win.Function(
-      'return { els, AVATARS, court, closeup }',
-    )() as Original
     win.addEventListener('keydown', (k) => k.key === 'Escape' && stand())
     win.focus()
     setReady(true)
   }
 
   return (
-    <div className="court-hud">
+    <div className="court-hud court-site">
       <iframe
         className="court-original"
         src={ORIGINAL_URL}

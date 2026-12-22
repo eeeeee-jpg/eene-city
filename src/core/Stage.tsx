@@ -8,6 +8,7 @@ import { TouchControls } from './player/TouchControls'
 import './player/touch.css'
 import { PostFX } from './PostFX'
 import { detectTier, isTouch, QUALITY } from './quality'
+import { SkyClouds } from './SkyClouds'
 
 /**
  * 모든 공간이 올라가는 무대. 태양, 높이 포그, 후처리, 품질 단계, 플레이어를 깐다.
@@ -80,6 +81,7 @@ export function Stage({
               <Sky sunPosition={env.sunDirection} turbidity={2} rayleigh={0.6} />
             </Environment>
           )}
+          {!env.skyHdri && <SkyClouds sun={env.sunDirection} sunColor={env.sunColor} />}
           {children}
         </Suspense>
         <PostFX tier={tier} />

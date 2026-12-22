@@ -5,16 +5,30 @@ export const VENDING_TEXT = {
   pick: 'PICK A CHOCOLATE',
   turn: 'TURN THE DIAL',
   back: 'BACK TO THE MACHINE',
+  expand: 'EXPAND',
+  collapse: 'COLLAPSE',
+  close: '✕',
   enter: 'CANDY MACHINE',
   leave: 'BACK TO THE CITY',
   soon: 'COMING SOON',
+  sold: 'SOLD OUT',
   the: 'THE',
   chocolate: 'CHOCOLATE',
   weight: ['100G', '3.5 OZ'],
 }
 
-/** 자판기에 넣지 않는 프로젝트 (2026-12-21 사용자 지시) */
-export const OFF_SHELF: PortfolioId[] = ['godok']
+/**
+ * 자판기에 넣는 프로젝트, 선반 순서대로 (2026-12-22 사용자 지시: 이 여섯만 만든다).
+ * 선반은 아홉 칸이라 남는 칸에는 SOLD OUT 표를 건다
+ */
+export const SHELF: PortfolioId[] = [
+  'love-court',
+  'alien-friend',
+  'starbucks-ux',
+  'no-such-company',
+  'gamss',
+  'offdot',
+]
 
 /** 초콜릿 포장에 찍는 글. title: 상표, flavor: 맛 자리, lines: 아래 세 줄(굵게, 작게, 굵게) */
 export const WRAPPERS: Record<
@@ -27,7 +41,7 @@ export const WRAPPERS: Record<
     lines: ['FAIR TRIAL', 'AND MADE WITH', '7 JURORS'],
   },
   'alien-friend': {
-    title: 'ALIEN FRIEND',
+    title: 'CAN WE BE FRIENDS?',
     flavor: 'WEB GAME',
     lines: ['FAR AWAY', 'AND MADE WITH', 'ONE NEW PAL'],
   },
@@ -42,12 +56,12 @@ export const WRAPPERS: Record<
     lines: ['BORN IN', 'THE 80s AND 90s', 'NOT THAT OLD'],
   },
   'starbucks-ux': {
-    title: 'STARBUCKS UX',
+    title: 'STARBUCS',
     flavor: 'UX CASE STUDY',
     lines: ['TALL', 'GRANDE', 'VENTI'],
   },
   'no-such-company': {
-    title: 'NO SUCH COMPANY',
+    title: 'SIGN',
     flavor: 'FICTIONAL OFFICE',
     lines: ['NOW HIRING', 'ABSOLUTELY', 'NOBODY'],
   },

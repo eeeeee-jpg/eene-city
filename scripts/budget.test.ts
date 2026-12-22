@@ -18,7 +18,7 @@ test('예산 안이면 통과, 넘거나 원본 이미지가 있으면 실패', 
   expect(check(root).failures).toEqual([])
 
   put(root, 'hdri/dusk.hdr', 45 * MB)
-  put(root, 'models/plaza/plaza.glb', 40 * MB)
+  put(root, 'models/plaza-ref/plaza-ref.glb', 40 * MB)
   put(root, 'models/court/court.glb', 31 * MB)
   put(root, 'textures/brick.png', 10)
   const { failures } = check(root)

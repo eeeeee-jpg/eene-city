@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <title>EENE CITY 최종 프로젝트 기획</title>
+  <!-- 색은 DESIGN.md 의 프로젝트 패널 색이다: 바탕 #f4d5cd, 상자 #f7eedc, 글 #3d2b24, 흐린 글 #6f574d, 강조 #a33d30, 선 #dcb0a6 -->
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4d5cd;
+      color: #3d2b24;
+      font-family: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+    }
+    section {
+      width: 1280px;
+      height: 720px;
+      padding: 64px 72px;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .k {
+      color: #a33d30;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      margin: 0 0 16px;
+    }
+    h1 {
+      font-size: 46px;
+      line-height: 1.25;
+      margin: 0 0 24px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 8px;
+      color: #a33d30;
+      font-weight: 600;
+    }
+    p,
+    li {
+      font-size: 24px;
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 28px;
+    }
+    .dim {
+      color: #6f574d;
+    }
+    .small {
+      font-size: 18px;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      flex: 1;
+    }
+    .box {
+      background: #f7eedc;
+      border: 1px solid #dcb0a6;
+      border-radius: 8px;
+      padding: 24px 28px;
+    }
+    .box p,
+    .box li {
+      font-size: 21px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 21px;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #dcb0a6;
+    }
+    th {
+      color: #6f574d;
+      font-weight: 500;
+    }
+    .num {
+      font-size: 64px;
+      font-weight: 700;
+      color: #a33d30;
+      line-height: 1;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .over {
+      /* 사진은 그대로 두고 글만 종이 상자에 올린다 */
+      position: relative;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 28px 36px 20px;
+      background: #f4d5cd;
+      border-radius: 8px;
+    }
+    .over h1 {
+      margin-bottom: 16px;
+    }
+    img.pic {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #dcb0a6;
+    }
+    .foot {
+      position: absolute;
+      left: 72px;
+      bottom: 28px;
+      font-size: 15px;
+      color: #6f574d;
+    }
+    .fill {
+      color: #a33d30;
+      border-bottom: 1px dashed #a33d30;
+    }
+  </style>
+
+  <section>
+    <img class="bg" src="발표/front.jpg" alt="" />
+    <div class="over">
+      <p class="k">4차 최종 프로젝트 · 기획</p>
+      <h1>EENE CITY 완성<br />빈 건물과 미완 프로젝트를 채운다</h1>
+      <p>김이내 · 디자인 · 3주</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="k">한 줄</p>
+    <h1>
+      준비 중으로 남은 건물과 미완인 프로젝트를 채워,<br />EENE CITY 를 걸어 다니며 보는
+      포트폴리오로 완성한다.
+    </h1>
+    <div class="cols" style="margin-top: 16px">
+      <div class="box">
+        <h2>채용 담당자 · 협업 상대</h2>
+        <p>시간이 없다. 30초 안에 직군과 강점을 보고, 케이스를 3번 안에 연다.</p>
+      </div>
+      <div class="box">
+        <h2>구경 온 사람</h2>
+        <p>도시를 걷고 건물에 들어가 작업을 겪는다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k">문제</p>
+    <h1>도시는 서 있지만 내용이 비어 있다</h1>
+    <table>
+      <tr>
+        <th>지금 (2026-12-23)</th>
+        <th>수</th>
+      </tr>
+      <tr>
+        <td>도시에 놓인 프로젝트</td>
+        <td>10개</td>
+      </tr>
+      <tr>
+        <td>케이스 본문이 끝까지 있는 것</td>
+        <td>2개 (연애재판, Sign)</td>
+      </tr>
+      <tr>
+        <td>링크 · PDF · 앱만 있는 것</td>
+        <td>4개 (외계인 게임, 스타벅스, 감쓰, 오프닷)</td>
+      </tr>
+      <tr>
+        <td>준비 중</td>
+        <td>4개 (고독, 8090 노인정클럽, 디투어, 이력서)</td>
+      </tr>
+      <tr>
+        <td>들어갈 수 있는 건물</td>
+        <td>6채 중 2채 (법원, 영화관)</td>
+      </tr>
+      <tr>
+        <td>휴대폰</td>
+        <td>확인하지 못함</td>
+      </tr>
+    </table>
+    <p class="dim small" style="margin-top: 16px">
+      방문자는 도시를 걷다가 COMING SOON 팻말을 네 번 만난다.
+    </p>
+  </section>
+
+  <section>
+    <p class="k">무엇을 만드나</p>
+    <h1>다섯 가지</h1>
+    <table>
+      <tr>
+        <td><b>1</b></td>
+        <td>준비 중 네 자리 채우기</td>
+        <td class="dim">고독 · 8090 노인정클럽 · 디투어 · 이력서</td>
+      </tr>
+      <tr>
+        <td><b>2</b></td>
+        <td>미완 네 프로젝트의 케이스 본문</td>
+        <td class="dim">외계인 게임 · 스타벅스 · 감쓰 · 오프닷</td>
+      </tr>
+      <tr>
+        <td><b>3</b></td>
+        <td>건물 안 만들기</td>
+        <td class="dim">카페 · 가상 회사 · 미술관 · 노인정</td>
+      </tr>
+      <tr>
+        <td><b>4</b></td>
+        <td>"나"를 보이게</td>
+        <td class="dim">이름 · 직군 · 한 줄 소개 · 강점 3개 · 연락</td>
+      </tr>
+      <tr>
+        <td><b>5</b></td>
+        <td>휴대폰용 낮은 품질 버전</td>
+        <td class="dim">처음 읽는 양 8MB 이하</td>
+      </tr>
+    </table>
+    <p class="dim small" style="margin-top: 16px">
+      하지 않는 것: 다른 방문자가 보이는 기능과 방명록. 사이트 완성 뒤로 미룬다.
+    </p>
+  </section>
+
+  <section>
+    <p class="k">증명할 역량</p>
+    <h1>지금 자료로 말할 수 있는 빈칸</h1>
+    <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; gap: 24px">
+      <div class="box">
+        <div class="num">2/10</div>
+        <h2 style="margin-top: 16px">끝까지 완성하기</h2>
+        <p>10개 중 2개만 케이스를 끝까지 썼다.</p>
+      </div>
+      <div class="box">
+        <div class="num">57%</div>
+        <h2 style="margin-top: 16px">검증 뒤 고치기</h2>
+        <p>Sign 유저 테스트(7명)의 디자인 지표. 목표는 70%. 고친 뒤 다시 재지 못했다.</p>
+      </div>
+      <div class="box">
+        <div class="num">0</div>
+        <h2 style="margin-top: 16px">휴대폰 화면</h2>
+        <p>Sign 과 EENE CITY 모두 휴대폰에서 확인하지 못했다.</p>
+      </div>
+    </div>
+    <p class="foot">
+      타겟 공고와 역량 매트릭스 판정: <span class="fill">확인 필요</span>
+    </p>
+  </section>
+
+  <section>
+    <p class="k">성공 지표</p>
+    <h1>세고, 걸어 보고, 사람에게 묻는다</h1>
+    <table>
+      <tr>
+        <th>지표</th>
+        <th>지금</th>
+        <th>목표 (제안)</th>
+        <th>재는 법</th>
+      </tr>
+      <tr>
+        <td>케이스 본문이 끝까지 있는 프로젝트</td>
+        <td>2 / 10</td>
+        <td>10 / 10</td>
+        <td class="dim">직접 센다</td>
+      </tr>
+      <tr>
+        <td>준비 중 팻말</td>
+        <td>4곳</td>
+        <td>0곳</td>
+        <td class="dim">도시를 한 바퀴 걷는다</td>
+      </tr>
+      <tr>
+        <td>들어갈 수 있는 건물</td>
+        <td>2 / 6</td>
+        <td>6 / 6</td>
+        <td class="dim">문 앞에서 E</td>
+      </tr>
+      <tr>
+        <td>휴대폰에서 케이스까지 감</td>
+        <td>확인 안 됨</td>
+        <td>열림</td>
+        <td class="dim">실제 휴대폰 2종</td>
+      </tr>
+      <tr>
+        <td>30초 테스트: 직군과 강점을 말한 사람</td>
+        <td>재지 않음</td>
+        <td>5명 중 4명</td>
+        <td class="dim">30초 보여 주고 묻는다</td>
+      </tr>
+      <tr>
+        <td>유저 테스트: 막히지 않고 케이스를 연 사람</td>
+        <td>재지 않음</td>
+        <td>5명 중 4명</td>
+        <td class="dim">설명 없이 맡기고 지켜본다</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="k">3주 일정</p>
+    <h1>채우고, 만들고, 검증한다</h1>
+    <div class="cols" style="grid-template-columns: 1fr 1fr 1fr; gap: 24px">
+      <div class="box">
+        <h2>1주차 · 내용 채우기</h2>
+        <p>
+          미완 네 프로젝트의 케이스 본문. 준비 중 네 프로젝트의 범위 정하기. 첫 화면에
+          "나".
+        </p>
+        <p class="dim">끝: 케이스 6 / 10, 30초 테스트 1회</p>
+      </div>
+      <div class="box">
+        <h2>2주차 · 공간 만들기</h2>
+        <p>카페, 가상 회사, 미술관, 노인정 내부. 준비 중 네 프로젝트 완성과 케이스.</p>
+        <p class="dim">끝: 케이스 10 / 10, 준비 중 팻말 0곳</p>
+      </div>
+      <div class="box">
+        <h2>3주차 · 검증하고 고치기</h2>
+        <p>
+          휴대폰용 버전. 유저 테스트 5명 → 고치기 → 다시 재기. 이력서 · 자소서 · 최종
+          발표.
+        </p>
+        <p class="dim">끝: 지표의 목표, 고치기 전후 숫자</p>
+      </div>
+    </div>
+    <p class="foot">4차 시작일: <span class="fill">확인 필요</span></p>
+  </section>
+
+  <section>
+    <p class="k">위험</p>
+    <h1>범위가 크다</h1>
+    <div class="cols">
+      <div class="box">
+        <h2>프로젝트 8개 + 내부 4채 + 휴대폰</h2>
+        <p>3주에 다 못 하면 내부보다 케이스 본문을 먼저 끝낸다. 평가는 케이스를 본다.</p>
+      </div>
+      <div class="box">
+        <h2>준비 중 네 프로젝트는 아직 내용이 없다</h2>
+        <p>1주차 첫날에 각각 무엇을 만들지 한 줄로 정하지 못하면 수를 줄인다.</p>
+      </div>
+    </div>
+  </section>
+</html>

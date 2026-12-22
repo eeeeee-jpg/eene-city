@@ -28,13 +28,14 @@ const EASE = 6
 export function VendingProp({ from, baked = false }: { from: string; baked?: boolean }) {
   const focused = useVendingStore((s) => s.focused)
   const enter = useVendingStore((s) => s.enter)
-  const { at, turn } = VENDING_SPOTS[from] ?? VENDING_SPOTS.plaza!
+  const { at, turn, scale = 1 } = VENDING_SPOTS[from] ?? VENDING_SPOTS.plaza!
   const door = vendingDoor(from)
   return (
     <>
       <group
         position={at}
         rotation={[0, turn, 0]}
+        scale={scale}
         onClick={(e) => {
           if (focused) return
           e.stopPropagation()
@@ -52,13 +53,15 @@ export function VendingProp({ from, baked = false }: { from: string; baked?: boo
         )}
         <Shelf inert={!focused} />
       </group>
-      <Focus at={at} turn={turn} />
+      <Focus at={at} turn={turn} scale={scale} />
       {!focused && (
         <Door
           to="vending"
           from={from}
           spot={door.spot}
           ahead={door.ahead}
+          // 레퍼런스 버전에서 2.1m 옆의 광고판 안내와 겹치지 않게
+          radius={1.7}
           label={T.enter}
           onEnter={enter}
         />
@@ -85,22 +88,30 @@ function Machine() {
 }
 
 /** 다가선 동안 카메라를 자판기 정면에 세우고 걷기를 멈춘다. 물러나면 서 있던 자리와 시야로 되돌린다 */
-function Focus({ at, turn }: { at: [number, number, number]; turn: number }) {
+function Focus({
+  at,
+  turn,
+  scale,
+}: {
+  at: [number, number, number]
+  turn: number
+  scale: number
+}) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera
   const aspect = useThree((s) => s.size.width / s.size.height)
   const focused = useVendingStore((s) => s.focused)
   const home = useRef<{ pos: Vector3; quat: Quaternion; fov: number } | null>(null)
   const target = useMemo(() => {
-    const d = eyeDistance(aspect)
+    const d = eyeDistance(aspect) * scale
     return {
       pos: new Vector3(
         at[0] + Math.sin(turn) * d,
-        at[1] + EYE_Y,
+        at[1] + EYE_Y * scale,
         at[2] + Math.cos(turn) * d,
       ),
       quat: new Quaternion().setFromEuler(new Euler(0, turn, 0, 'YXZ')),
     }
-  }, [at, turn, aspect])
+  }, [at, turn, scale, aspect])
 
   useEffect(() => {
     if (!focused) return

@@ -5,7 +5,7 @@ import type { Vec3 } from './layout'
  * 원작 페이지는 고치지 않는다. 띄운 뒤 2D 법정만 가리고, 인물의 위치와 상태를 읽어 3D에 옮긴다.
  */
 
-/** assets-src/love-court 를 그대로 복사한 것 (2D 배경 그림 두 장만 뺐다) */
+/** assets-src/love-court 를 그대로 복사한 것 */
 export const ORIGINAL_URL = '/love-court/index.html'
 
 /**

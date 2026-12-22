@@ -142,8 +142,8 @@ if drop > 0.01:
     for n in ("billboard_frame", "billboard_screen", "billboard_text"):
         D.objects[n].location.z -= drop
 
-# 2: 광고판을 영화관 남쪽 끝 포스터 옆으로. 면이 대로(서쪽)와 건물 쪽을 본다
-AD = (11.2, -37.5)
+# 2: 광고판을 자판기 서쪽 옆으로 (0.8m 띄운다). 전광판이 영화관 옆벽을 다 차지해서 옮겼다. 면이 해안(남쪽)을 본다
+AD = (-12.7, -38.9)
 ad = D.objects["ad_offdot"]
 if abs(ad.location.x - AD[0]) > 0.01:
     piv = ad.location.copy()
@@ -151,10 +151,8 @@ if abs(ad.location.x - AD[0]) > 0.01:
     for o in [o for o in D.objects if o.name.startswith("ad_offdot")]:
         o.matrix_world = T @ o.matrix_world
 
-# 12: 감쓰를 쓰레기통 자리(산책로)로. 도시 쪽을 본다
-g = D.objects["gamss"]
-g.location.x, g.location.y = -8.0, -57.0
-g.rotation_euler.z = math.pi
+# 12: 감쓰는 뺐다. 산책로 자리가 어색하다는 판정 (2026-12-21). 자리를 정하면 gamss.py 로 다시 세운다
+rm(lambda n: n == "gamss")
 # 자판기: 낡은 에나멜 텍스처를 떼고 단색으로. 바닥에 누운 다이얼(웹이 따로 그린다)도 지운다
 rm(lambda n: n.startswith("vend_dial"))
 for m in [m for m in D.materials if m.name.startswith(("vend_teal", "vend_salmon", "vend_shell", "vend_steel"))]:

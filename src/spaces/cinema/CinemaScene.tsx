@@ -29,6 +29,15 @@ export function CinemaScene() {
     return () => clearTimeout(t)
   }, [])
 
+  // 게임이 열리면 상영관은 더 그리지 않는다. 뒤에서 계속 그리면 게임이 버벅거린다. 마지막 장면은 그대로 남는다
+  const ended = useCinemaStore((s) => s.ended)
+  const setFrameloop = useThree((s) => s.setFrameloop)
+  useEffect(() => {
+    if (!ended) return
+    setFrameloop('never')
+    return () => setFrameloop('always')
+  }, [ended, setFrameloop])
+
   useEffect(() => {
     scene.traverse((obj) => {
       if (obj instanceof Mesh) obj.receiveShadow = obj.castShadow = false
@@ -68,6 +77,8 @@ function Trailer({ url }: { url: string }) {
     })
     return () => events.forEach((e) => removeEventListener(e, later))
   }, [video])
+  // 건너뛰면 예고편을 멈춘다. 소리가 게임 밑에서 계속 나지 않게
+  useEffect(() => useCinemaStore.subscribe((s) => s.ended && video.pause()), [video])
   const [x, y, z] = SCREEN.center
   const height = Math.min(
     SCREEN.height,

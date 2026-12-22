@@ -27,15 +27,15 @@ export function slotOf(i: number): [number, number, number] {
   return [WINDOW.x + (i - (n - 1) / 2) * SLOT.gap, (ROWS[row] ?? 0) + BAR.h / 2, SLOT.z]
 }
 
-/** 길에 세운 자판기. at: 발밑(three 좌표), turn: 앞면이 +z 에서 돌아간 각(라디안) */
+/** 길에 세운 자판기. at: 발밑(three 좌표), turn: 앞면이 +z 에서 돌아간 각(라디안), scale: 크기 배율(기본 1) */
 export const VENDING_SPOTS: Record<
   string,
-  { at: [number, number, number]; turn: number }
+  { at: [number, number, number]; turn: number; scale?: number }
 > = {
   // 차에서 내리면 왼쪽 앞, 광장 남쪽 끝
   plaza: { at: [-10, 0.15, 16.3], turn: -0.6 },
-  // 산책로에 내리면 길 건너 대로 입구 왼쪽
-  'plaza-ref': { at: [-10.6, 0.15, 39.2], turn: 0 },
+  // 카페 남쪽 옆벽 앞 인도, 가로등과 같은 줄(z 36.5). 벽에 붙이면 카페에 묻혀 눈에 안 띈다. 광고판 오른쪽이 자판기다. 2배로 키웠다
+  'plaza-ref': { at: [-15.4, 0.15, 37.15], turn: 0, scale: 2 },
 }
 /** 자판기 앞에 서는 거리 */
 const STAND = 2.5
@@ -57,15 +57,16 @@ export function vendingDoor(name: string) {
 
 /** 걸어서 뚫지 못하게 막는 네모. 돌려 세운 자판기를 감싸는 축 정렬 상자다 */
 export function vendingBlock(name: string) {
-  const { at, turn } = VENDING_SPOTS[name] ?? VENDING_SPOTS.plaza!
-  const half = MACHINE.width / 2
+  const { at, turn, scale = 1 } = VENDING_SPOTS[name] ?? VENDING_SPOTS.plaza!
+  const half = (MACHINE.width / 2) * scale
+  const depth = DEPTH * scale
   const xs: number[] = []
   const zs: number[] = []
   for (const [x, z] of [
     [-half, 0],
     [half, 0],
-    [-half, -DEPTH],
-    [half, -DEPTH],
+    [-half, -depth],
+    [half, -depth],
   ] as const) {
     xs.push(at[0] + x * Math.cos(turn) + z * Math.sin(turn))
     zs.push(at[2] - x * Math.sin(turn) + z * Math.cos(turn))

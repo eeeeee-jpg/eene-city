@@ -33,7 +33,7 @@ const SPACES = [
   'vending',
 ]
 /** 첫 화면에 같이 받는 폴더들 */
-const INITIAL = ['models/plaza', 'models/alien', 'textures', 'hdri', 'lut', 'basis']
+const INITIAL = ['models/plaza-ref', 'models/alien', 'textures', 'hdri', 'lut', 'basis']
 
 function files(path: string): string[] {
   let entries: string[]

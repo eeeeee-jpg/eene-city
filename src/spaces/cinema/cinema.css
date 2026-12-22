@@ -1,31 +1,67 @@
-/* 예고편이 끝나면 스크린 자리에서 열려 화면 전체로 커지는 게임 */
+/* 예고편이 끝나면 스크린 자리에서 열려 화면 전체로 커지는 게임.
+   처음부터 화면 크기로 불러 두고 transform 으로만 줄였다 키운다. 크기를 바꾸면 게임이 매 프레임 다시 배치돼 버벅거린다 */
 .cinema-game {
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
   border: 0;
-  pointer-events: auto;
+  visibility: hidden;
+  pointer-events: none;
   background: var(--court-ink);
-  animation: cinema-open 3.5s ease-in-out both;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+.cinema-game-on {
+  visibility: visible;
+  pointer-events: auto;
+  animation: cinema-open 3s ease-in-out both;
 }
 @keyframes cinema-open {
   from {
-    left: calc((1 - var(--fill)) * 50vw);
-    top: calc(var(--top) * 100vh);
-    width: calc(var(--fill) * 100vw);
-    height: calc(var(--fill) * 100vw * 9 / 16);
+    transform: translate(calc((1 - var(--fill)) * 50vw), calc(var(--top) * 100vh))
+      scale(var(--fill), var(--sy));
     opacity: 0;
   }
   20% {
-    left: calc((1 - var(--fill)) * 50vw);
-    top: calc(var(--top) * 100vh);
-    width: calc(var(--fill) * 100vw);
-    height: calc(var(--fill) * 100vw * 9 / 16);
+    transform: translate(calc((1 - var(--fill)) * 50vw), calc(var(--top) * 100vh))
+      scale(var(--fill), var(--sy));
     opacity: 1;
   }
   to {
-    left: 0;
-    top: 0;
-    width: 100vw;
-    height: 100vh;
+    transform: none;
     opacity: 1;
   }
+}
+
+/* 스킵 인트로: 스크린 오른쪽 아래 구석. 스크린 자리는 --fill(폭 비율)과 --top(위 여백)으로 안다.
+   넷플릭스의 단추를 따른다: 어두운 반투명 바탕, 가는 흰 테, 흰 글자. 올리면 흰 바탕에 검은 글자.
+   법원 화면의 금테 단추 스타일을 이기려고 .court-hud 를 앞에 붙인다 */
+.court-hud .cinema-skip {
+  position: absolute;
+  right: calc((1 - var(--fill)) * 50vw + 2vw);
+  top: calc(var(--top) * 100vh + var(--fill) * 56.25vw - 2vw);
+  transform: translateY(-100%);
+  padding: var(--space-2) var(--space-4);
+  font:
+    500 17px/1.4 'Netflix Sans',
+    'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--skip-white);
+  background: var(--skip-dark);
+  border: 1px solid var(--skip-line);
+  border-radius: var(--space-1);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.court-hud .cinema-skip:hover,
+.court-hud .cinema-skip:focus-visible {
+  color: var(--skip-ink);
+  background: var(--skip-white);
+  border-color: var(--skip-white);
 }

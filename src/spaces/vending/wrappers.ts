@@ -219,11 +219,54 @@ export function wrapperSvg(id: PortfolioId): string {
 </svg>`
 }
 
-export const wrapperColor = (id: PortfolioId) => LOOKS[id].ink
+/** 빈 칸에 거는 SOLD OUT 표. 색은 준비 중 팻말과 같은 토큰을 쓴다 */
+export function soldTexture(): Texture {
+  const css = getComputedStyle(document.documentElement)
+  const paper = css.getPropertyValue('--sign-paper').trim()
+  const red = css.getPropertyValue('--sign-red').trim()
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280">
+  <rect width="600" height="280" rx="24" fill="${paper}"/>
+  <rect x="16" y="16" width="568" height="248" rx="14" fill="none" stroke="${red}" stroke-width="12"/>
+  ${text(300, 176, T.sold, 96, 500, red, 6)}
+</svg>`
+  const tex = new TextureLoader().load(
+    `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`,
+  )
+  tex.colorSpace = SRGBColorSpace
+  tex.anisotropy = 8
+  return tex
+}
+
+/** 은박 몸통의 옆면과 뒷면 색 */
+export const FOIL_COLOR = '#c4c6c8'
+/** 띠지의 옆면과 뒷면: 종이 색. 준비 중 팻말과 같은 토큰 */
+export const sleevePaper = () =>
+  getComputedStyle(document.documentElement).getPropertyValue('--sign-paper').trim()
+
+let foil: Texture | undefined
+/** 은박 몸통의 앞면. assets-src/blend/chocolate-bar.blend 를 띠지 없이 정면으로 렌더한 것 (모서리 바깥은 투명) */
+export function foilTexture(): Texture {
+  if (!foil) {
+    foil = new TextureLoader().load('/vending/foil.webp')
+    foil.colorSpace = SRGBColorSpace
+    foil.anisotropy = 8
+  }
+  return foil
+}
+
+/** 띠지 앞면 그림 (50:72). 원본은 assets-src/chocolate. 없는 프로젝트는 임시 SVG 포장을 쓴다 */
+const PHOTO: Partial<Record<PortfolioId, string>> = {
+  offdot: '/vending/offdot.webp',
+  gamss: '/vending/gamss.webp',
+  'no-such-company': '/vending/no-such-company.webp',
+  'love-court': '/vending/love-court.webp',
+  'alien-friend': '/vending/alien-friend.webp',
+  'starbucks-ux': '/vending/starbucks-ux.webp',
+}
 
 export function wrapperTexture(id: PortfolioId): Texture {
   const tex = new TextureLoader().load(
-    `data:image/svg+xml;charset=utf-8,${encodeURIComponent(wrapperSvg(id))}`,
+    PHOTO[id] ?? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(wrapperSvg(id))}`,
   )
   tex.colorSpace = SRGBColorSpace
   tex.anisotropy = 8

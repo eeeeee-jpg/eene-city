@@ -11,14 +11,22 @@ import {
   type Texture,
 } from 'three'
 import { withKTX2 } from '../../core/loaders'
-import { PORTFOLIO } from '../../data/portfolio'
-import { OFF_SHELF } from '../../data/spaces/vending'
+import { SHELF } from '../../data/spaces/vending'
 import type { PortfolioId } from '../../data/types'
 import { Lightmap } from '../plaza/PlazaScene'
-import { BAR, DIAL, FILL, FOV, MACHINE, slotOf, WINDOW } from './layout'
+import { BAR, DIAL, FILL, FOV, MACHINE, PER_ROW, slotOf, WINDOW } from './layout'
 import { barPose, handPose } from './pose'
 import { DURATION, elapsed, useVendingStore } from './store'
-import { wrapperColor, wrapperTexture } from './wrappers'
+import {
+  FOIL_COLOR,
+  foilTexture,
+  sleevePaper,
+  soldTexture,
+  wrapperTexture,
+} from './wrappers'
+
+/** 선반의 칸 수 */
+const SLOTS = PER_ROW.reduce((a, b) => a + b, 0)
 
 export const VENDING_MODEL = '/models/vending/vending.glb'
 export const VENDING_LIGHTMAP = '/models/vending/vending_lightmap.ktx2'
@@ -97,8 +105,11 @@ export function VendingScene() {
 export function Shelf({ inert = false, env }: { inert?: boolean; env?: Texture }) {
   return (
     <>
-      {PORTFOLIO.filter((c) => !OFF_SHELF.includes(c.id)).map((c, i) => (
-        <Bar key={c.id} id={c.id} index={i} inert={inert} />
+      {SHELF.map((id, i) => (
+        <Bar key={id} id={id} index={i} inert={inert} />
+      ))}
+      {Array.from({ length: SLOTS - SHELF.length }, (_, i) => (
+        <SoldOut key={i} index={SHELF.length + i} />
       ))}
       <Dial inert={inert} env={env} />
       {/* 유리. 클릭은 뒤의 초콜릿으로 지나간다 */}
@@ -136,9 +147,27 @@ function Eye() {
   return null
 }
 
+/** 빈 칸: 살짝 기울여 건 SOLD OUT 표 */
+function SoldOut({ index }: { index: number }) {
+  const map = useMemo(soldTexture, [])
+  const [x, y, z] = slotOf(index)
+  return (
+    <mesh position={[x, y, z]} rotation={[0, 0, -0.12]} raycast={() => null}>
+      <planeGeometry args={[BAR.w * 0.95, BAR.w * 0.95 * (280 / 600)]} />
+      <meshBasicMaterial map={map} transparent toneMapped={false} />
+    </mesh>
+  )
+}
+
+const FOIL_INSET = 0.96
+/** 띠지: 높이는 몸통의 72/90 (템플릿과 같다) */
+const SLEEVE = { w: BAR.w + 0.004, h: BAR.h * 0.8, d: BAR.d + 0.004 }
+
 function Bar({ id, index, inert }: { id: PortfolioId; index: number; inert: boolean }) {
   const ref = useRef<Group>(null)
   const map = useMemo(() => wrapperTexture(id), [id])
+  const foil = useMemo(foilTexture, [])
+  const paper = useMemo(sleevePaper, [])
   const aspect = useThree((s) => s.size.width / s.size.height)
   const slot = useMemo(() => slotOf(index), [index])
   const hand = useMemo(
@@ -181,19 +210,36 @@ function Bar({ id, index, inert }: { id: PortfolioId; index: number; inert: bool
       onPointerOver={pointer(true)}
       onPointerOut={pointer(false)}
     >
+      {/* 은박에 싼 몸통. 앞면 그림의 둥근 모서리 밖으로 상자가 비치지 않게 조금 작다 */}
       <mesh>
-        <boxGeometry args={[BAR.w, BAR.h, BAR.d]} />
-        <meshStandardMaterial color={wrapperColor(id)} roughness={0.5} />
+        <boxGeometry args={[BAR.w * FOIL_INSET, BAR.h * FOIL_INSET, BAR.d]} />
+        <meshStandardMaterial color={FOIL_COLOR} roughness={0.5} />
       </mesh>
-      {/* 선반 등 아래라 스스로 밝다. 실시간 조명이 없어 포장 그림을 빛으로도 쓴다 */}
+      {/* 선반 등 아래라 스스로 밝다. 실시간 조명이 없어 그림을 빛으로도 쓴다 */}
       <mesh position={[0, 0, BAR.d / 2 + 0.0005]}>
         <planeGeometry args={[BAR.w, BAR.h]} />
+        <meshStandardMaterial
+          map={foil}
+          emissive="#fff"
+          emissiveMap={foil}
+          emissiveIntensity={0.22}
+          roughness={0.45}
+          alphaTest={0.5}
+        />
+      </mesh>
+      {/* 몸통을 감싼 종이 띠지: 몸통보다 살짝 넓고 두껍다. 위아래로 은박이 보인다 */}
+      <mesh>
+        <boxGeometry args={[SLEEVE.w, SLEEVE.h, SLEEVE.d]} />
+        <meshStandardMaterial color={paper} roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 0, SLEEVE.d / 2 + 0.0005]}>
+        <planeGeometry args={[SLEEVE.w, SLEEVE.h]} />
         <meshStandardMaterial
           map={map}
           emissive="#fff"
           emissiveMap={map}
           emissiveIntensity={0.22}
-          roughness={0.45}
+          roughness={0.6}
         />
       </mesh>
     </group>

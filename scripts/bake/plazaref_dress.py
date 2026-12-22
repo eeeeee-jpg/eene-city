@@ -139,8 +139,8 @@ bm.to_mesh(logo)
 bm.free()
 logo.materials.append(GREEN)
 logo.materials.append(LOGO)
-put(logo, Matrix.Translation((-10.6, -31.3, 6.1)), "sb_logo", props, NO)
-put(boxes_mesh("sb_arm", [(-12.0, -31.34, 6.6, -11.4, -31.26, 6.68, std("chrome")), (-12.0, -31.34, 5.5, -11.4, -31.26, 5.58, std("chrome"))]), Matrix(), "sb_arm", props, NO)
+# 로고는 간판 글자 바로 위, 간판 띠 윗변에 세운다 (2026-12-21 사용자 지시. 모퉁이 돌출 간판은 없앴다)
+put(logo, Matrix.Translation((-9.92, -23.0, 5.8)) @ Matrix.Rotation(math.pi / 2, 4, "Z"), "sb_logo", props, NO)
 
 # ---------------- 10. 노인정: 공사 중 ----------------
 for o in [o for o in D.objects if o.name in ("room_bld_senior", "glass_bld_senior") or o.name.startswith("fur_bld_senior")]:

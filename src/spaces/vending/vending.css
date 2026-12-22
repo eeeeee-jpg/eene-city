@@ -27,12 +27,15 @@
   color: var(--court-paper);
   text-shadow: 0 1px 6px var(--shade);
 }
+.vending-hud {
+  --page-w: min(100%, max(52%, 420px));
+}
 .vending-page {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(100%, max(52%, 420px));
+  width: var(--page-w);
   box-sizing: border-box;
   padding: var(--space-5);
   overflow-y: auto;
@@ -97,4 +100,30 @@
 }
 .vending-page button {
   margin-top: var(--space-4);
+}
+
+/* 펼치기: 페이지가 화면 전체를 덮는다 */
+.vending-page-wide {
+  width: 100%;
+}
+/* PDF 페이지: 제목 한 줄 아래를 PDF가 다 쓴다 */
+.vending-page-pdf {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4) 0;
+  overflow: hidden;
+}
+.vending-page-pdf h1 {
+  font-size: 20px;
+}
+.vending-pdf {
+  flex: 1;
+  width: 100%;
+  margin-top: var(--space-2);
+  border: 0;
+  background: var(--bg);
+}
+/* 글만 있는 페이지를 펼치면 가운데 720px 만 쓴다 */
+.vending-page-wide:not(.vending-page-pdf) {
+  padding-inline: max(var(--space-5), calc(50% - 360px));
 }

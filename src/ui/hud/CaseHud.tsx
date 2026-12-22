@@ -1,19 +1,25 @@
 import { useEffect, useState } from 'react'
-import { caseOf, PORTFOLIO, PORTFOLIO_TEXT as T } from '../../data/portfolio'
+import { caseOf } from '../../data/portfolio'
 import { useCityStore } from '../../stores/cityStore'
+import { PanelTabs } from './PanelTabs'
 import './case-hud.css'
 
 /**
- * 어느 공간에서나 뜨는 작업 목록 버튼과 케이스 패널.
- * 걸어 다닐 시간이 없는 사람이 내용만 바로 볼 수 있게 한다. Tab으로 열고 Esc로 닫는다.
+ * 어느 공간에서나 뜨는 케이스 패널. 건물이나 물건을 눌러 열고 Esc로 닫는다.
+ * 작업 목록 단추(Tab)는 뺐다 (2026-12-23 사용자 지시)
  */
 export function CaseHud() {
-  const [open, setOpen] = useState(false)
   const panel = useCityStore((s) => s.panel)
   const openPanel = useCityStore((s) => s.openPanel)
   const markSeen = useCityStore((s) => s.markSeen)
-  const seen = useCityStore((s) => s.seen)
   const shown = panel && caseOf(panel)
+  // 패널 안에 띄울 것: 직접 써 보는 앱(embed)이나 PDF
+  const pdf = shown
+    ? (shown.embed ?? shown.links?.find((l) => l.url.endsWith('.pdf'))?.url)
+    : undefined
+  // 크게 펼친 케이스의 id. 다른 케이스를 열면 접힌 상태로 시작한다
+  const [wideId, setWideId] = useState<string | null>(null)
+  const wide = !!shown && wideId === shown.id
 
   useEffect(() => {
     if (panel) markSeen(panel)
@@ -21,15 +27,7 @@ export function CaseHud() {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.code === 'Tab') {
-        e.preventDefault()
-        // 마우스로 시점을 돌리는 중이면 커서가 없다. 풀어 줘야 목록을 누를 수 있다
-        document.exitPointerLock()
-        setOpen((v) => !v)
-      } else if (e.code === 'Escape') {
-        setOpen(false)
-        openPanel(null)
-      }
+      if (e.code === 'Escape') openPanel(null)
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -37,38 +35,34 @@ export function CaseHud() {
 
   return (
     <div className="case-hud">
-      <button className="case-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {T.list} <kbd>Tab</kbd>
-      </button>
-      {open && (
-        <ul className="case-list">
-          {PORTFOLIO.map((c) => (
-            <li key={c.id}>
-              <button
-                disabled={!c.body}
-                onClick={() => {
-                  openPanel(c.id)
-                  setOpen(false)
-                }}
-              >
-                <b>{c.title}</b>
-                <span>{c.body ? c.summary : T.pending}</span>
-                {seen.includes(c.id) && <i aria-hidden>✓</i>}
-              </button>
-            </li>
-          ))}
-        </ul>
+      {shown && (
+        <PanelTabs
+          wide={wide}
+          onWide={(w) => setWideId(w ? shown.id : null)}
+          onClose={() => openPanel(null)}
+        />
       )}
       {shown && (
-        <aside className="case-panel" aria-label={shown.title}>
-          <button className="case-close" onClick={() => openPanel(null)}>
-            {T.close}
-          </button>
+        <aside
+          className={['case-panel', pdf && 'case-panel-pdf', wide && 'case-panel-wide']
+            .filter(Boolean)
+            .join(' ')}
+          aria-label={shown.title}
+        >
           <h1>{shown.title}</h1>
           <p className="case-summary">{shown.summary}</p>
           {(shown.role || shown.period) && (
             <p className="case-meta">
               {[shown.role, shown.period].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          {shown.links && (!pdf || shown.embed) && (
+            <p className="case-links">
+              {shown.links.map((l) => (
+                <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
+                  {l.label} ↗
+                </a>
+              ))}
             </p>
           )}
           {shown.body
@@ -81,14 +75,12 @@ export function CaseHud() {
                 <p key={i}>{block}</p>
               ),
             )}
-          {shown.links && (
-            <p className="case-links">
-              {shown.links.map((l) => (
-                <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
-                  {l.label} ↗
-                </a>
-              ))}
-            </p>
+          {pdf && (
+            <iframe
+              className="case-pdf"
+              src={shown.embed ?? `${pdf}#toolbar=0&navpanes=0&view=FitH`}
+              title={shown.title}
+            />
           )}
         </aside>
       )}

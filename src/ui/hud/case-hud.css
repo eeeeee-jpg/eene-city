@@ -8,6 +8,12 @@
 }
 .case-hud button,
 .case-hud a,
+.case-hud {
+  --panel-w: min(460px, 100%);
+}
+.case-hud:has(.case-panel-pdf) {
+  --panel-w: min(100%, max(50%, 460px));
+}
 .case-panel {
   pointer-events: auto;
 }
@@ -41,6 +47,7 @@
   width: 320px;
   max-height: calc(100% - 120px);
   overflow: auto;
+  scrollbar-color: var(--line) transparent;
   margin: 0;
   padding: var(--space-2);
   list-style: none;
@@ -84,22 +91,13 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(460px, 100%);
+  width: var(--panel-w);
   box-sizing: border-box;
   padding: var(--space-5) var(--space-4) var(--space-4);
   overflow: auto;
   background: var(--panel);
   border-left: 1px solid var(--line);
   line-height: 1.7;
-}
-.case-close {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  padding: var(--space-1) var(--space-3);
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 .case-panel h1 {
   margin: 0 0 var(--space-2);
@@ -124,4 +122,80 @@
 }
 .case-links a {
   color: var(--accent);
+}
+
+/* PDF 케이스: 화면 오른쪽 절반. 제목 아래를 PDF가 다 쓴다 */
+.case-panel-pdf {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.case-panel-wide {
+  width: 100%;
+}
+.case-pdf {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--bg);
+}
+/* 글만 있는 패널을 펼치면 줄이 너무 길어진다: 가운데 720px 만 쓴다 */
+.case-panel-wide:not(.case-panel-pdf) {
+  padding-inline: max(var(--space-4), calc(50% - 360px));
+}
+
+/* 패널 왼쪽 가장자리 가운데의 펼치기(«)·닫기(») 단추 */
+.panel-tabs {
+  position: absolute;
+  top: 50%;
+  right: var(--panel-w, var(--page-w));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+.panel-tabs button {
+  padding: var(--space-3) var(--space-2);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.panel-tabs button + button {
+  margin-top: var(--space-1);
+}
+.panel-tabs button:hover,
+.panel-tabs button:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+/* 펼친 상태: 화면 왼쪽 끝에 붙는다 */
+.panel-tabs-wide {
+  right: auto;
+  left: 0;
+}
+.panel-tabs-wide button {
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* 패널은 어두운 UI 색 대신 분홍 종이 색을 쓴다. 안쪽 규칙은 그대로 --panel, --text 를 읽는다 */
+.case-panel,
+.vending-page,
+.panel-tabs {
+  --bg: var(--paper-cream);
+  --panel: var(--paper-pink);
+  --text: var(--paper-ink);
+  --text-dim: var(--paper-ink-dim);
+  --accent: var(--paper-red);
+  --line: var(--paper-line);
+  color: var(--text);
 }

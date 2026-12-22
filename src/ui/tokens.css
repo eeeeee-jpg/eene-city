@@ -17,6 +17,16 @@
   --font: system-ui, -apple-system, 'Pretendard', sans-serif;
 }
 
+/* 프로젝트 패널. 그림 지도 포스터의 분홍 바탕과 갈색 잉크를 따른다 (투어맵과 같은 계열, 글이 읽히게 더 밝게) */
+:root {
+  --paper-pink: #f4d5cd;
+  --paper-cream: #f7eedc;
+  --paper-ink: #3d2b24;
+  --paper-ink-dim: #6f574d;
+  --paper-red: #a33d30;
+  --paper-line: #dcb0a6;
+}
+
 /* 법원(연애재판). 원작의 금테·자주색 법정 UI를 따른다 */
 :root {
   --court-gold: #d4af37;
@@ -28,4 +38,57 @@
   --court-paper: #f4eee8;
   --font-pixel: 'Galmuri11', var(--font);
   --shade: rgba(0, 0, 0, 0.55);
+}
+
+/* 준비 중 팻말. 가게 문에 거는 옛 "Sorry we're closed" 팻말을 따른다 */
+:root {
+  --sign-paper: #f1ead8;
+  --sign-red: #c9483f;
+  --sign-blue: #3f6aa6;
+  --sign-rivet: #b9ae95;
+  /* 전광판의 파란 화면과 화면 글자 */
+  /* 열 수 있는 자리의 윤곽선과 간판 불 */
+  --beacon: #ffe21f;
+  --vhs-blue: #1414d9;
+  --vhs-white: #f2f2ff;
+  --vhs-green: #35d06a;
+  /* 영화관의 스킵 인트로 단추 */
+  --skip-white: #ffffff;
+  --skip-ink: #141414;
+  --skip-dark: rgba(20, 20, 20, 0.6);
+  --skip-line: rgba(255, 255, 255, 0.7);
+  --font-script: 'Brush Script MT', 'Segoe Script', 'Snell Roundhand', cursive;
+  --font-poster: Impact, 'Arial Black', 'Haettenschweiler', sans-serif;
+}
+
+/* 투어맵. 분홍 입장권에 붉은 선화: 그랜드 부다페스트 호텔 입장권과 그림 지도 포스터를 따른다 */
+:root {
+  /* 빛 바랜 인쇄물의 톤: 채도를 낮추고 먹색 대신 갈색 잉크를 쓴다 */
+  --tour-pink: #e6b5ae;
+  --tour-red: #b4493b;
+  --tour-cream: #f2e6cf;
+  --tour-ink: #3d2b24;
+  --tour-sage: #a9bdaf;
+  --tour-sage-deep: #6f8f7c;
+  --tour-sea: #93b3b3;
+  /* 그림 지도: 포스터 화풍의 갈색 선과 색면 */
+  --tour-line: #4b3229;
+  --tour-ground: #efcdc4;
+  --tour-white: #f7eedc;
+  --tour-teal: #5e8782;
+  --tour-mustard: #cfa24f;
+  --tour-brick: #b65d46;
+  --tour-navy: #43566f;
+  --tour-mauve: #a18d99;
+  --tour-rock: #c79b82;
+  --tour-grass: #879c6a;
+  --tour-sand: #e4d2a8;
+  --tour-glass: #cddcd9;
+  /* 가장자리가 누렇게 바랜 색 */
+  --tour-fade: rgba(122, 84, 52, 0.38);
+  --font-board: 'Cooper Black', 'Arial Rounded MT Bold', 'Arial Black', var(--font);
+  --font-caps:
+    'Copperplate Gothic Bold', 'Copperplate Gothic Light', Copperplate, 'Trebuchet MS',
+    sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
 }

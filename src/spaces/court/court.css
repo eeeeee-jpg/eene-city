@@ -75,6 +75,10 @@
 }
 
 /* 원작 재판. 화면 전체를 덮고, 원작이 가운데에 3:2 무대와 아래 40px 조작 줄을 잡는다 */
+/* 원작 사이트가 뜨는 동안 3D 법정을 덮는다 */
+.court-site {
+  background: var(--bg);
+}
 .court-original {
   position: absolute;
   inset: 0;
