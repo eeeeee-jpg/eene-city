@@ -22,7 +22,7 @@ export function CinemaHud() {
   const ended = useCinemaStore((s) => s.ended)
   const end = useCinemaStore((s) => s.end)
   const game = caseOf('alien-friend')?.links?.[0]
-  const from = new URLSearchParams(location.search).get('from') ?? 'plaza'
+  const from = new URLSearchParams(location.search).get('from') ?? 'plaza-ref'
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.code === 'KeyE' && leaveTo(CINEMA_DOORS, from)
     window.addEventListener('keydown', key)

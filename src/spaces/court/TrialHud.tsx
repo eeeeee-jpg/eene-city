@@ -11,7 +11,7 @@ import { useTrialStore } from './trialStore'
 export function TrialHud() {
   const phase = useTrialStore((s) => s.phase)
   const nearby = useTrialStore((s) => s.near)
-  const from = new URLSearchParams(location.search).get('from') ?? 'plaza'
+  const from = new URLSearchParams(location.search).get('from') ?? 'plaza-ref'
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {

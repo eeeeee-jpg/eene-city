@@ -17,8 +17,8 @@ import { applyInteriorWindowsIn } from '../../core/materials/InteriorWindows'
 import { makeWater } from '../../core/materials/water'
 import { useEnvironmentStore } from '../../stores/environmentStore'
 
-export const PLAZA_MODEL = '/models/plaza/plaza.glb'
-export const PLAZA_LIGHTMAP = '/models/plaza/plaza_lightmap.ktx2'
+export const PLAZA_MODEL = '/models/plaza-ref/plaza-ref.glb'
+export const PLAZA_LIGHTMAP = '/models/plaza-ref/plaza-ref_lightmap.ktx2'
 /** 건물 여섯 채가 둘러싼 광장과 해안 산책로까지만 걷는다. 그 밖은 옹벽과 언덕이다 (scripts/bake/enclose.py) */
 // 해안도로는 터널 입구 8m 앞에서 멈춘다
 export const PLAZA_BOUNDS: Rect = { minX: -32, maxX: 38, minZ: -23.6, maxZ: 40 }

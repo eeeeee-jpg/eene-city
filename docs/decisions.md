@@ -607,3 +607,10 @@ alien-friend의 외계인을 건물 안이 아니라 길에 둔다. 플레이어
 
 - 결정: 왼쪽 위 작업 목록 단추와 Tab 단축키를 뺐다. 케이스는 건물·물건·자판기에서만 연다. 이유: 사용자 지시, 목록 내용이 부실했다.
 - 결정: 감쓰는 패널 안에 웹 버전(gamss-ait.vercel.app)을 바로 띄운다(`embed`). 이유: 쓸 본문이 없고 앱 자체가 내용이다.
+
+## 2026-12-23 레포 정리: 배포에 쓰지 않는 것을 지운다
+
+- 결정: 옛 광장 버전(`public/models/plaza`, 샌드박스 `plaza`·`plaza-mix`·`stage`, `SkyPeel.tsx`), 초콜릿 렌더 원본(`assets-src/render`), 도시 촬영 원본(`assets-src/shots`), 참조 이미지(`assets-src/reference`, 커밋된 적 없음)를 지웠다. 뒤의 세 폴더는 `.gitignore` 에 넣었다.
+- 이유: 사용자 지시. 배포 버전은 plaza-ref 하나이고, 공개 레포에 필요한 것만 둔다.
+- 같이 고친 것: `PlazaScene.tsx` 의 `PLAZA_MODEL` 기본값을 plaza-ref 모델로 바꿨다. 영화관·법원에서 돌아갈 곳의 기본값은 `plaza-ref` 로 바꿨다.
+- 되돌리기: 커밋 `a914333` 에서 꺼낸다 (reference 는 복구할 수 없다).
