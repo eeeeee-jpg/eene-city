@@ -3,8 +3,12 @@ export default async (a) => {
   const cut = async (url, s = 12) => { a.rec(false); await a.go(U + url, s) }
   const press = (t) => a.js(`[...document.querySelectorAll('button')].find(b=>b.innerText.includes('${t}'))?.click()`)
   // 1 입장: 투어 맵이 먼저 뜬다
-  a.rec(false); await a.go(U, 3)
-  a.mark('EENE CITY · 걸어 다니며 보는 포트폴리오'); a.rec(true); await a.sleep(5.5); await a.click(1380, 817); await a.sleep(2.5)
+  a.rec(false); await a.go(U, 0.2)
+  for (let i = 0; i < 100 && !(await a.js(`!!document.querySelector('canvas')`)); i++) await a.sleep(0.1)
+  await a.sleep(0.6)
+  a.mark('EENE CITY · 걸어 다니며 보는 포트폴리오'); a.rec(true)
+  for (let i = 0; i < 100 && !(await a.js(`!!document.querySelector('.tour-open')`)); i++) await a.sleep(0.1)
+  a.mark('차에서 내리면 투어 맵 · 번호마다 프로젝트가 하나'); await a.sleep(5); await a.click(1380, 817); await a.sleep(2)
   // 2 대로
   await cut('?at=0,44,0'); a.mark('건물마다 작업이 하나씩 들어 있다'); a.rec(true); await a.sleep(0.8); await a.hold('KeyW', 6.5); await a.sleep(0.6)
   // 3 자판기: 스타벅스
